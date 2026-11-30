@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { A, COLOURS, DEEDS, FEATS, PLACES, type ColourId, type CountryId, type DeedId, type FeatId, type PlaceId } from '../data/catalog'
+import { A, COLOURS, DEEDS, ITEMS, SNAPS, type ColourId, type CountryId, type DeedId, type ItemId, type SnapId } from '../data/catalog'
 
 interface ArtProps {
   art: string
@@ -8,8 +8,9 @@ interface ArtProps {
 
 /**
  * Renders a picture at the size of its container. The art codes are listed with `ArtRef` in
- * the catalog: portraits, flags drawn to their real proportions, colours, the services of a
- * residential area, behaviours, the Amir's achievements, and sentences in speech bubbles.
+ * the catalog: the book's photos (notes, landmarks, the centre's halls), things and behaviours
+ * pictured and named, the trip's medals, the palace page's biscuits, flags, colours and
+ * sentences in speech bubbles.
  */
 export function Art({ art, className = '' }: ArtProps) {
   const [kind = '', ...rest] = art.split(':')
@@ -42,40 +43,49 @@ export function Art({ art, className = '' }: ArtProps) {
           <span className="tf-word">{value === 'yes' ? 'صح' : 'خطأ'}</span>
         </span>
       )
-    case 'photo':
+    case 'snap': {
+      const snap = SNAPS[value as SnapId]
       return (
-        <span className={classes('art-photo')} aria-hidden="true">
+        <span className={classes(`art-snap ${snap.tall ? 'is-tall' : 'is-wide'}`)} aria-hidden="true">
           <img src={`${import.meta.env.BASE_URL}photos/${value}.jpg`} alt="" draggable={false} />
+        </span>
+      )
+    }
+    case 'item': {
+      const thing = ITEMS[value as ItemId]
+      return (
+        <span className={classes('art-card art-item')} aria-hidden="true">
+          <span className="card-pic">{thing.art}</span>
+          <span className="card-name">{thing.name}</span>
+        </span>
+      )
+    }
+    case 'deed': {
+      const deed = DEEDS[value as DeedId]
+      return (
+        <span className={classes('art-card art-deed')} aria-hidden="true">
+          <span className="card-pic">{deed.art.join('')}</span>
+          <span className="card-name">{deed.name}</span>
+        </span>
+      )
+    }
+    case 'medal':
+      return (
+        <span className={classes('art-medal')} aria-hidden="true">
+          <span className="medal-ribbon" />
+          <span className="medal-face">{value}</span>
+        </span>
+      )
+    case 'cookie':
+      return (
+        <span className={classes('art-cookie')} aria-hidden="true">
+          <span className="cookie-label">{value}</span>
         </span>
       )
     case 'flag':
       return (
         <span className={classes('art-flag')} aria-hidden="true">
           <Flag country={value as CountryId} />
-        </span>
-      )
-    case 'flagx': {
-      const [top = 'green', middle = 'white', bottom = 'red', hoist = 'black'] = value.split(',') as ColourId[]
-      return (
-        <span className={classes('art-flag')} aria-hidden="true">
-          <KuwaitShape colours={{ top, middle, bottom, hoist }} />
-        </span>
-      )
-    }
-    case 'flagpart':
-      return (
-        <span className={classes('art-flag art-flag-big')} aria-hidden="true">
-          <KuwaitShape colours={{ top: 'green', middle: 'white', bottom: 'red', hoist: 'black' }} blank={value as ColourId} />
-        </span>
-      )
-    case 'kid':
-      return (
-        <span className={classes('art-kid')} aria-hidden="true">
-          <span className="kid-face">🧒🏽</span>
-          <span className="kid-flag">
-            <span className="kid-pole" />
-            <Flag country={value as CountryId} />
-          </span>
         </span>
       )
     case 'swatch': {
@@ -87,57 +97,16 @@ export function Art({ art, className = '' }: ArtProps) {
         </span>
       )
     }
-    case 'swatches':
-      return (
-        <span className={classes('art-swatches')} aria-hidden="true" data-count={value.split(',').length}>
-          {value.split(',').map((id) => (
-            <span key={id} className="swatch-chip" style={{ background: COLOURS[id as ColourId].hex }} />
-          ))}
-        </span>
-      )
     case 'balloon': {
       const [number = '1', colour = 'red'] = rest
       return <Balloon number={Number(number)} colour={colour as ColourId} className={className} />
-    }
-    case 'place': {
-      const place = PLACES[value as PlaceId]
-      return (
-        <span className={classes('art-card art-place')} aria-hidden="true">
-          <span className="card-pic">{place.emoji}</span>
-          <span className="card-name">{place.name}</span>
-        </span>
-      )
-    }
-    case 'pic':
-      return (
-        <span className={classes('art-emoji')} aria-hidden="true">
-          {PLACES[value as PlaceId].emoji}
-        </span>
-      )
-    case 'deed': {
-      const deed = DEEDS[value as DeedId]
-      return (
-        <span className={classes('art-card art-deed')} aria-hidden="true">
-          <span className="card-pic">{deed.art.join('')}</span>
-          <span className="card-name">{deed.name}</span>
-        </span>
-      )
-    }
-    case 'feat': {
-      const feat = FEATS[value as FeatId]
-      return (
-        <span className={classes('art-card art-feat')} aria-hidden="true">
-          <span className="card-pic">{value === 'towers' ? <Towers /> : feat.emoji}</span>
-          <span className="card-name">{feat.name}</span>
-        </span>
-      )
     }
     case 'heart':
       return <FlagHeart className={className} />
     case 'towers':
       return (
-        <span className={classes('art-towers')} aria-hidden="true">
-          <Towers />
+        <span className={classes(`art-towers ${value === 'blank' ? 'is-blank' : ''}`)} aria-hidden="true">
+          <Towers blank={value === 'blank'} />
         </span>
       )
     default:
@@ -159,28 +128,15 @@ interface FlagColours {
   hoist: ColourId
 }
 
-const PART_CENTRE: Record<keyof FlagColours, [number, number]> = { top: [75, 10], middle: [75, 30], bottom: [75, 50], hoist: [10, 30] }
-const PART_OF: Record<string, keyof FlagColours> = { green: 'top', white: 'middle', red: 'bottom', black: 'hoist' }
-
-/**
- * Kuwait's flag, 1:2: three equal bands and a black trapezoid by the pole, a quarter of the
- * length. With `blank`, that part is left empty with a question mark, as in «أكمل تلوين علم وطني».
- */
-function KuwaitShape({ colours, blank }: { colours: FlagColours; blank?: ColourId }) {
-  const empty = blank ? PART_OF[blank] : undefined
-  const fill = (part: keyof FlagColours) => (part === empty ? '#efe9dc' : hex(colours[part]))
-  const dashed = (part: keyof FlagColours) => (part === empty ? { stroke: INK, strokeWidth: 1, strokeDasharray: '3 2.5' } : {})
+/** Kuwait's flag, 1:2: three equal bands and a black trapezoid by the pole, a quarter of the length. */
+function KuwaitShape({ colours }: { colours: FlagColours }) {
+  const fill = (part: keyof FlagColours) => hex(colours[part])
   return (
     <svg className="flag-svg" viewBox="0 0 120 60">
-      <rect x="0" y="0" width="120" height="20" fill={fill('top')} {...dashed('top')} />
-      <rect x="0" y="20" width="120" height="20" fill={fill('middle')} {...dashed('middle')} />
-      <rect x="0" y="40" width="120" height="20" fill={fill('bottom')} {...dashed('bottom')} />
-      <polygon points="0,0 30,20 30,40 0,60" fill={fill('hoist')} {...dashed('hoist')} />
-      {empty ? (
-        <text x={PART_CENTRE[empty][0]} y={PART_CENTRE[empty][1] + 5} className="flag-ask" textAnchor="middle">
-          ؟
-        </text>
-      ) : null}
+      <rect x="0" y="0" width="120" height="20" fill={fill('top')} />
+      <rect x="0" y="20" width="120" height="20" fill={fill('middle')} />
+      <rect x="0" y="40" width="120" height="20" fill={fill('bottom')} />
+      <polygon points="0,0 30,20 30,40 0,60" fill={fill('hoist')} />
       <rect x="0.5" y="0.5" width="119" height="59" fill="none" stroke={INK} strokeWidth="1" />
     </svg>
   )
@@ -275,24 +231,30 @@ function Balloon({ number, colour, className = '' }: { number: number; colour: C
   )
 }
 
-/** Kuwait Towers, the book's landmark that is not one of the Amir's achievements. */
-function Towers() {
-  const sphere = (cx: number, cy: number, r: number) => (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill="#24638f" stroke={INK} strokeWidth="1.6" />
-      {Array.from({ length: 3 }, (_, row) =>
-        Array.from({ length: 4 }, (_, col) => (
-          <circle
-            key={`${row}-${col}`}
-            cx={cx - r * 0.6 + col * r * 0.4}
-            cy={cy - r * 0.45 + row * r * 0.45}
-            r={r * 0.11}
-            fill={(row + col) % 2 ? '#7cc0e4' : '#3fa37c'}
-          />
-        )),
-      )}
-    </g>
-  )
+/**
+ * Kuwait Towers: three towers, the big one with two spheres and the middle one with one.
+ * With `blank`, the spheres are dashed outlines to fill in, as in the book's «أكمل الناقص» page.
+ */
+function Towers({ blank = false }: { blank?: boolean }) {
+  const sphere = (cx: number, cy: number, r: number) =>
+    blank ? (
+      <circle cx={cx} cy={cy} r={r} fill="#fff" stroke={INK} strokeWidth="1.3" strokeDasharray="3 2.4" />
+    ) : (
+      <g>
+        <circle cx={cx} cy={cy} r={r} fill="#24638f" stroke={INK} strokeWidth="1.6" />
+        {Array.from({ length: 3 }, (_, row) =>
+          Array.from({ length: 4 }, (_, col) => (
+            <circle
+              key={`${row}-${col}`}
+              cx={cx - r * 0.6 + col * r * 0.4}
+              cy={cy - r * 0.45 + row * r * 0.45}
+              r={r * 0.11}
+              fill={(row + col) % 2 ? '#7cc0e4' : '#3fa37c'}
+            />
+          )),
+        )}
+      </g>
+    )
   return (
     <svg className="towers-svg" viewBox="0 0 80 100">
       <polygon points="37.6,97 42.4,97 40.7,6 39.3,6" fill="#f4f1ea" stroke={INK} strokeWidth="1.4" />

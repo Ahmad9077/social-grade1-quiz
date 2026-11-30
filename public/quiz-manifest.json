@@ -2,15 +2,17 @@
   "id": "social-grade1",
   "quizId": "social-grade1",
   "title": "الاجتماعيات - الأول الابتدائي",
-  "description": "اختبار تدريبي للاختبار الأول في الاجتماعيات (كتاب وطني ١) للصف الأول: أمير وطني، بيتي في وطني، علم وطني.",
+  "description": "اختبار تدريبي للاختبار الثاني في الاجتماعيات (كتاب وطني ١) للصف الأول: عملة وطني، أبراج الكويت، المسجد الكبير، القصر الأحمر، المركز العلمي.",
   "recommendedAge": "5–7",
   "basePath": "/social-grade1-quiz/",
   "questionsPerRound": 8,
-  "testQuestions": 12,
+  "testQuestions": 15,
   "topics": [
-    "amir",
-    "home",
-    "flag"
+    "money",
+    "towers",
+    "mosque",
+    "palace",
+    "center"
   ],
   "capabilities": {
     "audio": true,
@@ -19,5 +21,5 @@
     "answerReview": true,
     "challenge": false
   },
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

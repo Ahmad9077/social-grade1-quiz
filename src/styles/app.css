@@ -2878,3 +2878,261 @@ p {
     font-size: 80px;
   }
 }
+
+/* ── Second test: the book's photos, things, medals and biscuits ───────── */
+/* These pictures size themselves, not to the 1.15em box of an emoji. */
+.art.art-snap,
+.art.art-medal,
+.art.art-cookie {
+  height: auto;
+}
+
+.art.art-snap {
+  width: auto;
+}
+
+/* A photo from the book, in a white print frame. */
+.art-snap {
+  display: block;
+  padding: 4px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--shadow), inset 0 0 0 1px rgba(42, 31, 26, 0.12);
+  max-width: 100%;
+}
+
+.art-snap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  -webkit-user-drag: none;
+}
+
+.option-snap .option-art {
+  width: 100%;
+  font-size: 0;
+}
+
+.option-snap .art-snap {
+  width: 100%;
+}
+
+.option-snap .art-snap.is-tall {
+  width: min(100%, 170px);
+}
+
+.options.holds-option-snap .option {
+  padding: 10px;
+}
+
+.question .subject.subject-snap .subject-art {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0;
+}
+
+.question .subject-snap .art-snap {
+  width: min(78vw, 400px);
+}
+
+.question .subject-snap .art-snap.is-tall {
+  width: min(44vw, 210px);
+}
+
+.feedback-answer.option-snap {
+  font-size: 0;
+}
+
+.feedback-answer.option-snap .art-snap {
+  width: 150px;
+}
+
+.feedback-answer.option-snap .art-snap.is-tall {
+  width: 92px;
+}
+
+.review-art .art-snap,
+.orbit-item .art-snap {
+  width: 1.4em;
+  padding: 2px;
+}
+
+/* Things: a picture and its name, like the services cards of the first test. */
+.art-item .card-pic {
+  font-size: 0.82em;
+}
+
+.feedback-answer.option-item,
+.feedback-answer.option-medal,
+.feedback-answer.option-cookie {
+  font-size: 46px;
+}
+
+/* The trip's medals (page 57): a red ribbon over a gold medal with the behaviour on it. */
+.art-medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2.1em;
+  max-width: 100%;
+}
+
+.medal-ribbon {
+  width: 0.9em;
+  height: 0.55em;
+  background: linear-gradient(90deg, #b3123a 0 38%, #fff 38% 62%, #b3123a 62%);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.medal-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.4em;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin-top: -0.25em;
+  padding: 0.5em;
+  border: 0.25em solid #c9971f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff7d6, #f6d36b 70%, #e2b443);
+  box-shadow: 0 3px 0 var(--shadow);
+  font-family: var(--font-body);
+  font-size: 0.24em;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* The palace page's biscuits (page 66): the sentence sits on a label on a chocolate-chip biscuit. */
+.art-cookie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3em;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 24% 30%, #5b3418 0 4%, transparent 5%),
+    radial-gradient(circle at 70% 22%, #5b3418 0 3.5%, transparent 4.5%),
+    radial-gradient(circle at 78% 66%, #5b3418 0 4%, transparent 5%),
+    radial-gradient(circle at 30% 76%, #5b3418 0 3.5%, transparent 4.5%),
+    radial-gradient(circle at 52% 88%, #5b3418 0 3%, transparent 4%),
+    radial-gradient(circle at 40% 35%, #f1c27d, #d9993f 72%, #b97a2a);
+  box-shadow: 0 3px 0 var(--shadow), inset 0 0 0 0.03em #a8692a;
+}
+
+.cookie-label {
+  width: 74%;
+  padding: 0.35em 0.3em;
+  border: 1px solid rgba(42, 31, 26, 0.25);
+  border-radius: 0.5em;
+  background: #fffefa;
+  font-family: var(--font-body);
+  font-size: 0.17em;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.feedback-answer .art-cookie {
+  width: 2.6em;
+}
+
+.feedback-answer .cookie-label {
+  font-size: 0.16em;
+}
+
+/* «أكمل الناقص»: the towers with their spheres left as dashed circles. */
+.question .subject-towers .subject-art {
+  font-size: 200px;
+}
+
+@media (max-width: 480px) {
+  /* Notes and halls: two to a row so the writing on them stays readable. */
+  .options.holds-option-snap .option-slot {
+    flex-basis: calc(50% - 12px);
+    max-width: calc(50% - 6px);
+  }
+
+  .options.holds-option-snap .option {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .options.holds-option-snap:has(.is-tall) .option-slot {
+    flex-basis: calc(33.33% - 8px);
+    max-width: calc(33.33% - 8px);
+  }
+
+  .options.holds-option-item .option-art {
+    font-size: 56px;
+  }
+
+  .options.holds-option-item .card-name {
+    font-size: 0.3em;
+  }
+
+  .options.holds-option-medal .option-art {
+    font-size: 62px;
+  }
+
+  /* Biscuits: one to a row, wide, so their sentences fit. */
+  .options.holds-option-cookie .option-slot {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .options.holds-option-cookie .option {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .options.holds-option-cookie .option-art {
+    width: 100%;
+    font-size: 60px;
+  }
+
+  .options.holds-option-cookie .art-cookie {
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 1.3em;
+    border-radius: 0.7em;
+  }
+
+  .options.holds-option-cookie .cookie-label {
+    width: 84%;
+    font-size: 0.3em;
+  }
+
+  .question .subject-towers .subject-art {
+    font-size: 150px;
+  }
+
+  .feedback-answer.option-snap .art-snap {
+    width: 120px;
+  }
+}
+
+@media (min-width: 760px) {
+  .options.holds-option-item .option-art,
+  .options.holds-option-medal .option-art {
+    font-size: 96px;
+  }
+
+  .options.holds-option-cookie .option-art {
+    font-size: 92px;
+  }
+
+  .option-snap .art-snap.is-tall {
+    width: min(100%, 200px);
+  }
+}

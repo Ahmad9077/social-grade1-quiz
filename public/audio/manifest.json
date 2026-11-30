@@ -14,12 +14,6 @@
   },
   "note": "Copied from the math quiz (same text, same hash): this quiz records nothing new.",
   "clips": {
-    "ar/n/4": {
-      "text": "أربعة.",
-      "hash": "a693a9d2f7a5bebd",
-      "durationMs": 800,
-      "bytes": 6939
-    },
     "ar/ui/cheer-1": {
       "text": "كفو!",
       "hash": "691bf115203a21a3",
@@ -79,12 +73,6 @@
       "hash": "3f6e49f04141b8b2",
       "durationMs": 1975,
       "bytes": 16343
-    },
-    "ar/ui/count-is": {
-      "text": "العدد",
-      "hash": "fed853deaa10a2d7",
-      "durationMs": 881,
-      "bytes": 7566
     },
     "ar/ui/done-good": {
       "text": "حلو! نتدرب مرة ثانية… ونصير أقوى.",

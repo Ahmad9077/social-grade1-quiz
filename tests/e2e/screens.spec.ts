@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test'
 import { answer, start } from './helpers'
 
 // Visual review captures: run with SCREENS=1 npx playwright test screens
-// (SCREENS_TOPIC picks the lesson, default flag).
+// (SCREENS_TOPIC picks the lesson, default palace).
 const path = '/'
-const topic = process.env.SCREENS_TOPIC ?? 'flag'
+const topic = process.env.SCREENS_TOPIC ?? 'palace'
 test.skip(!process.env.SCREENS, 'screenshots only on request')
 
 test('capture every screen', async ({ page }, info) => {

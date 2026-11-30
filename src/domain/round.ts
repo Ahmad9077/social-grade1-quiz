@@ -1,8 +1,8 @@
 import { QUESTIONS, dressQuestion, type Option, type Question, type TopicId } from '../data/catalog'
 
 export const PRACTICE_SIZE = 8
-/** The mock test: the three lessons weigh the same. */
-export const TEST_PLAN: Record<TopicId, number> = { amir: 4, home: 4, flag: 4 }
+/** The mock test: the five lessons weigh the same. */
+export const TEST_PLAN: Record<TopicId, number> = { money: 3, towers: 3, mosque: 3, palace: 3, center: 3 }
 export const TEST_SIZE = Object.values(TEST_PLAN).reduce((sum, count) => sum + count, 0)
 
 export type Random = () => number
