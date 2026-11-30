@@ -1,7 +1,7 @@
 import { Art, FlagHeart } from '../art/Art'
 import { BigButton, PreviewBadge, order } from './ui'
 
-const ORBIT = ['flag:kw', '🏘️', '🌴', 'towers', '⛵', '🕌', '🦅', '⭐']
+const ORBIT = ['flag:kw', '🪙', '🕌', 'towers', '🏰', '🦈', '🤖', '⭐']
 
 export function Splash({ onStart }: { onStart: () => void }) {
   return (

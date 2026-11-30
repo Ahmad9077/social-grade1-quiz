@@ -14,21 +14,21 @@ const question = (key: string) => QUESTIONS.find((q) => q.key === key)!
 
 describe('rounds', () => {
   it('builds a practice round from one lesson without repeats', () => {
-    const round = buildPractice('flag', [], [], seeded(3))
+    const round = buildPractice('palace', [], [], seeded(3))
     expect(round).toHaveLength(PRACTICE_SIZE)
     expect(new Set(round.map((q) => q.key)).size).toBe(PRACTICE_SIZE)
-    expect(round.every((q) => q.topic === 'flag')).toBe(true)
+    expect(round.every((q) => q.topic === 'palace')).toBe(true)
   })
 
   it('builds the twelve-question mock test from every lesson', () => {
     const round = buildTest([], [], seeded(7))
     expect(round).toHaveLength(TEST_SIZE)
-    expect(TEST_SIZE).toBe(12)
+    expect(TEST_SIZE).toBe(15)
     for (const [topic, count] of Object.entries(TEST_PLAN)) expect(round.filter((q) => q.topic === topic)).toHaveLength(count)
   })
 
   it('puts Hub-selected questions first, then unseen ones', () => {
-    const pool = QUESTIONS.filter((q) => q.topic === 'home')
+    const pool = QUESTIONS.filter((q) => q.topic === 'mosque')
     const preferred = [pool[5]!.key, pool[2]!.key]
     const recent = pool.slice(0, 8).map((q) => q.key)
     const ordered = orderQuestions(pool, preferred, recent, seeded(1))
@@ -41,9 +41,9 @@ describe('rounds', () => {
     const second = buildTest([], first.map((q) => q.key), seeded(12))
     expect(second.filter((q) => first.some((other) => other.key === q.key)).length).toBeLessThanOrEqual(1)
 
-    const flags = new Set(Array.from({ length: 8 }, (_, n) => dressQuestion(question('flag:which-flag-3'), seeded(n * 99991 + 7)).options.map((o) => o.id).sort().join()))
+    const flags = new Set(Array.from({ length: 8 }, (_, n) => dressQuestion(question('mosque:activity'), seeded(n * 99991 + 7)).options.map((o) => o.id).sort().join()))
     expect(flags.size).toBeGreaterThan(2)
-    const rights = new Set(Array.from({ length: 8 }, (_, n) => dressQuestion(question('home:good-a'), seeded(n * 99991 + 11)).answer))
+    const rights = new Set(Array.from({ length: 8 }, (_, n) => dressQuestion(question('money:shop'), seeded(n * 99991 + 11)).answer))
     expect(rights.size).toBeGreaterThan(2)
   })
 
@@ -62,8 +62,8 @@ describe('rounds', () => {
   })
 
   it('keeps «صح» before «خطأ»', () => {
-    expect(arrangeOptions(question('flag:say-four'), seeded(4)).map((o) => o.id)).toEqual(['yes', 'no'])
-    expect(arrangeOptions(question('home:deed-litter'), seeded(5)).map((o) => o.id)).toEqual(['yes', 'no'])
+    expect(arrangeOptions(question('towers:say-three'), seeded(4)).map((o) => o.id)).toEqual(['yes', 'no'])
+    expect(arrangeOptions(question('mosque:deed-shout'), seeded(5)).map((o) => o.id)).toEqual(['yes', 'no'])
   })
 
   it('shuffles the choices of every other pick question', () => {

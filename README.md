@@ -1,24 +1,28 @@
 # الاجتماعيات - الأول الابتدائي
 
-A test-only practice site (no learn cards) for the first Grade 1 social studies test. The school's card:
-«أمير وطني», «بيتي في وطني» and «علم وطني», pages 27 to 41 of the Ministry book «وطني ١» (term 1, 2026/2027).
+A test-only practice site (no learn cards) for the second Grade 1 social studies test. The school's card
+(مدرسة مشرف الابتدائية، «محتوى الامتحان الثاني نهاية الأسابيع المتبقية»): unit 2, lesson 4 «عملة وطني» (pages 48–51)
+and all of unit 3 «معالم وطني» (pages 56–71) of the Ministry book «وطني ١» (term 1, 2026/2027).
 
 | Lesson | Pages | What the questions cover |
 | --- | --- | --- |
-| أمير وطني | 27–30 | the Amir's portrait and name, his love for the country, his achievements (pictures) |
-| بيتي في وطني | 31–34 | the services of a residential area and their uses, right and wrong behaviour |
-| علم وطني | 38–41 | the four colours and where they sit, the missing part, Kuwait's flag among the Gulf flags, respect for the flag |
+| عملة وطني | 48–51 | the Kuwaiti dinar among Gulf notes, one/half/quarter dinar, coins are فلس and notes دينار, saving like a growing plant, buying with money, caring for it |
+| أبراج الكويت | 56–59 | the three towers by the sea in Kuwait City, the missing spheres, Burj Khalifa (UAE) and the Kingdom Tower (Saudi Arabia), keeping order on the trip |
+| المسجد الكبير | 60–62 | the biggest mosque, in Kuwait City; its library and activities (lectures, اليوم القرآني); quiet and clean in the mosque |
+| القصر الأحمر | 63–66 | a historic landmark in Al Jahra, walls of red mud, the book's biscuits and chant, not touching the antiquities |
+| المركز العلمي | 67–71 | in Salmiya; the aquarium, IMAX cinema and discovery hall; Ahmad's glowing robot; a sorting basket from a tissue box; valuing science and scientists |
 
-Written for a child of five or six: short questions, pictures, no «ليس» and no abstract ideas. Choice questions only, no matching boards (the user's rule unless the school's card asks for them). Mock test: 12 questions, 4 from each lesson. 58 questions; many draw new
-answers every round (other Gulf flags, other behaviours, other services), so attempts keep changing.
+Written for a child of five or six: short questions, pictures, no «ليس» and no abstract ideas. Choice questions only,
+no matching boards (the user's rule unless the school's card asks for them). Mock test: 15 questions, 3 from each
+lesson. 94 questions; many draw new answers every round, so attempts keep changing. The pictures of the notes, the coin,
+the landmarks and the centre's halls are the book's own photos (`public/photos/`, cropped from its pages).
 
-Audio: nothing new was recorded (the user asked not to spend ElevenLabs credits). Questions are read on screen; the
-cheers, kind words, test intro and results are Maryam's clips copied from the math quiz with the same text and hash.
-The two portraits in `public/photos/` are the official portraits printed at the front of the book.
+Audio: nothing new was recorded (the user asked not to spend ElevenLabs credits on this quiz). Questions are read on
+screen; the cheers, kind words, test intro and results are Maryam's clips copied from the math quiz with the same text
+and hash.
 
 ## Status
-Published 28 October 2026 at https://haya-nt3lm.com/social-grade1-quiz/ and registered in the Hub (migration 022).
-Not assigned to any account.
+Published 30 November 2026 at https://haya-nt3lm.com/social-grade1-quiz/ (Hub migration 034); it replaced the first test (the Amir, my home, the flag). Not assigned to any account by Claude.
 
 ## Development
 ```bash

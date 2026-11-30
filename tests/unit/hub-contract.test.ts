@@ -54,6 +54,8 @@ describe('hub contract', () => {
     const sql = fs.readFileSync('integration/seed-social-grade1.sql', 'utf8')
     expect(sql).toContain("'social-grade1',\n  'الاجتماعيات - الأول الابتدائي',\n  'https://ahmad9077.github.io/social-grade1-quiz/'")
     expect(sql).not.toMatch(/insert into public\.quiz_assignments/i)
+    // The first test's profiles go: only this test's keys stay.
+    expect(sql).toMatch(/delete from public\.question_difficulty_profiles\nwhere quiz_id = 'social-grade1'\n {2}and question_key not in \('money:which', /)
     for (const question of QUESTIONS) expect(sql).toContain(`('social-grade1', '${question.key}'`)
   })
 

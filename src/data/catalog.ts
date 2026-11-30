@@ -1,37 +1,40 @@
-// Content for «الاجتماعيات - الأول الابتدائي» — the first social studies test.
-// The school's card: «أمير وطني» and «بيتي في وطني» (unit 1) and «علم وطني» (unit 2), pages 27
-// to 41 of the Ministry book «وطني ١» (Grade 1, term 1, 2026/2027):
-//   amir — the Amir's portrait and name, his love for the country, and his achievements
-//   home — the services of a residential area, good behaviour with neighbours and at home,
-//          caring for the area and its services
-//   flag — the four colours and where they sit, Kuwait's flag among the Gulf flags, respect
+// Content for «الاجتماعيات - الأول الابتدائي» — the second social studies test.
+// The school's card (مدرسة مشرف الابتدائية، الامتحان الثاني نهاية الأسابيع المتبقية): from the
+// Ministry book «وطني ١» (Grade 1, term 1, 2026/2027):
+//   money  — unit 2, lesson 4 «عملة وطني», pages 48–51: the Kuwaiti dinar, coins (فلس) and notes
+//            (دينار), the dinar among Gulf notes, saving part of one's pocket money, buying with it
+//   unit 3 «معالم وطني», pages 56–71, all four lessons:
+//   towers — «أبراج الكويت»: three towers by the sea in Kuwait City, a tourist landmark, told apart
+//            from Burj Khalifa and the Kingdom Tower; keeping order on the trip
+//   mosque — «المسجد الكبير»: the biggest mosque, in Kuwait City; its library and activities;
+//            quiet and clean in the mosque
+//   palace — «القصر الأحمر»: a historic landmark in Al Jahra, walls of red mud; the book's chant;
+//            not touching the antiquities
+//   center — «المركز العلمي»: in Salmiya; the aquarium, IMAX cinema and the discovery hall; Ahmad's
+//            glowing robot; a sorting basket from a used tissue box
 // The user asked for questions a child of five or six can manage (short, pictured, concrete),
 // and for choice questions only: no matching boards unless the school's card asks for them.
+// Pictures of the notes, the landmarks and the centre's halls are the book's own photos.
 //
-// No new recordings: the user asked not to spend ElevenLabs credits. Questions are read on
-// screen; the voice is Maryam's shared phrases (cheers, kind words, results) recorded for the
-// math quiz, copied with the same text and hash so nothing is sent again.
+// No new recordings: the user asked not to spend ElevenLabs credits on this quiz. Questions are
+// read on screen; the voice is Maryam's shared phrases (cheers, kind words, results).
 // Questions with a `draw` take new wrong answers (and sometimes a new right one) every round,
 // so attempts keep changing. Wording never speaks to a girl or a boy. Question keys are
 // permanent Hub identifiers. This file is self-contained so Node scripts can import it directly.
 
 export const QUIZ_ID = 'social-grade1'
 
-export type TopicId = 'amir' | 'home' | 'flag'
+export type TopicId = 'money' | 'towers' | 'mosque' | 'palace' | 'center'
 export type QuestionKind = 'pick' | 'match'
 
 /**
  * What a tile or the question shows:
- *   photo:<id>        an official portrait           txt:<text>        a word or a short sentence
- *   say:<text>        a sentence in a speech bubble  tf:<yes|no>       «صح» or «خطأ»
- *   flag:<country>    a Gulf flag (kw sa qa om bh ae) kid:<country>    a child holding that flag
- *   flagx:<top>,<middle>,<bottom>,<hoist>   Kuwait's flag shape in these colours
- *   flagpart:<colour> Kuwait's flag with that part left blank
- *   swatch:<colour>   one colour and its name        swatches:<a,b,…>  a set of colours
- *   balloon:<n>:<colour>  a balloon with a number    n:<k>             a number
- *   place:<id>        a service with its name        pic:<id>          the same service, picture only
- *   deed:<id>         a behaviour, pictured and named
- *   feat:<id>         an achievement or a landmark
+ *   snap:<id>         one of the book's photos           txt:<text>      a word or a short sentence
+ *   say:<text>        a sentence in a speech bubble      tf:<yes|no>     «صح» or «خطأ»
+ *   item:<id>         a thing, pictured and named        deed:<id>       a behaviour, pictured and named
+ *   medal:<text>      a medal with words on it           cookie:<text>   a biscuit with words on it
+ *   swatch:<colour>   one colour and its name            balloon:<n>:<colour>  a balloon with a number
+ *   flag:<country>    a Gulf flag (kw sa qa om bh ae)    towers / towers:blank  Kuwait Towers drawn
  * Anything else is an emoji.
  */
 export type ArtRef = string
@@ -41,11 +44,6 @@ const DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 export const A = (value: number) => String(value).replace(/\d/g, (d) => DIGITS[Number(d)]!)
 
 // ── Facts from the book ───────────────────────────────────────────────────
-export const AMIR = {
-  name: 'الشيخ مشعل الأحمد الصباح',
-  fullName: 'حضرة صاحب السمو الشيخ مشعل الأحمد الجابر الصباح',
-}
-
 export const COLOURS = {
   green: { name: 'الأخضر', hex: '#007a3d' },
   white: { name: 'الأبيض', hex: '#ffffff' },
@@ -56,56 +54,125 @@ export const COLOURS = {
   orange: { name: 'البرتقالي', hex: '#f08a24' },
 } as const
 export type ColourId = keyof typeof COLOURS
-/** Kuwait's flag: green, white and red bands from the top, and a black shape by the pole. */
-export const FLAG_COLOURS: ColourId[] = ['green', 'white', 'red', 'black']
-const PLACE_IN_FLAG: Record<string, string> = { green: 'فوق', white: 'في الوسط', red: 'تحت', black: 'عند العمود' }
-const FLAG_ORDER = 'الأخضر فوق، والأبيض في الوسط، والأحمر تحت، والأسود عند العمود'
 
 export const GULF = { kw: 'الكويت', sa: 'السعودية', qa: 'قطر', om: 'عمان', bh: 'البحرين', ae: 'الإمارات' } as const
 export type CountryId = keyof typeof GULF
-const NEIGHBOURS: CountryId[] = ['sa', 'qa', 'om', 'bh', 'ae']
 
-export const PLACES = {
-  school: { name: 'المدرسة', emoji: '🏫' },
-  mosque: { name: 'المسجد', emoji: '🕌' },
-  park: { name: 'الحديقة العامة', emoji: '🌳' },
-  clinic: { name: 'المركز الصحي', emoji: '🏥' },
-  coop: { name: 'الجمعية التعاونية', emoji: '🛒' },
-  police: { name: 'المخفر', emoji: '🚓' },
-  houses: { name: 'المنازل السكنية', emoji: '🏘️' },
+/** The book's photos, cropped from its pages into `public/photos/`. */
+export const SNAPS = {
+  'kwd-1': { name: 'دينار كويتي', page: 49, tall: false },
+  'kwd-half': { name: 'نصف دينار', page: 49, tall: false },
+  'kwd-quarter': { name: 'ربع دينار', page: 49, tall: false },
+  'qar-1': { name: 'ريال قطري', page: 49, tall: false },
+  'sar-20': { name: 'عشرون ريالا سعوديا', page: 49, tall: false },
+  'fils-100': { name: 'مئة فلس', page: 48, tall: true },
+  towers: { name: 'أبراج الكويت', page: 58, tall: true },
+  'towers-2': { name: 'أبراج الكويت', page: 59, tall: true },
+  khalifa: { name: 'برج خليفة', page: 59, tall: true },
+  kingdom: { name: 'برج المملكة', page: 59, tall: true },
+  'grand-mosque': { name: 'المسجد الكبير', page: 60, tall: false },
+  'mosque-inside': { name: 'داخل المسجد الكبير', page: 62, tall: false },
+  'red-palace': { name: 'القصر الأحمر', page: 64, tall: false },
+  'palace-door': { name: 'باب القصر الأحمر', page: 63, tall: true },
+  'palace-cannon': { name: 'مدافع القصر الأحمر', page: 63, tall: false },
+  imax: { name: 'سينما آي ماكس', page: 68, tall: false },
+  'imax-2': { name: 'سينما آي ماكس', page: 69, tall: false },
+  aquarium: { name: 'الأكواريوم', page: 69, tall: false },
+  'aquarium-2': { name: 'الأكواريوم', page: 69, tall: false },
+  discovery: { name: 'قاعة الاستكشاف', page: 69, tall: false },
 } as const
-export type PlaceId = keyof typeof PLACES
+export type SnapId = keyof typeof SNAPS
 
-/** The book's four pictures (page 33) and a few more from everyday life, each pictured and named. */
+/** Things, pictured and named: what a question's answers can be when no photo fits. */
+export const ITEMS = {
+  jar: { name: 'الحصالة', art: '🫙🪙' },
+  bin: { name: 'سلة القمامة', art: '🗑️' },
+  sea: { name: 'البحر', art: '🌊' },
+  plant: { name: 'النبات', art: '🌱' },
+  stone: { name: 'الحجر', art: '🪨' },
+  ice: { name: 'الثلج', art: '🧊' },
+  money: { name: 'النقود', art: '🪙💵' },
+  leaves: { name: 'أوراق الشجر', art: '🍂' },
+  sand: { name: 'الرمل', art: '⏳' },
+  bread: { name: 'خبز', art: '🍞' },
+  milk: { name: 'حليب', art: '🥛' },
+  juice: { name: 'عصير', art: '🧃' },
+  biscuit: { name: 'بسكويت', art: '🍪' },
+  cupcake: { name: 'كعك', art: '🧁' },
+  moon: { name: 'القمر', art: '🌙' },
+  sun: { name: 'الشمس', art: '☀️' },
+  cloud: { name: 'الغيمة', art: '☁️' },
+  desert: { name: 'الصحراء', art: '🏜️' },
+  mountain: { name: 'الجبل', art: '⛰️' },
+  ball: { name: 'كرة', art: '🔵' },
+  square: { name: 'مربع', art: '🟦' },
+  triangle: { name: 'مثلث', art: '🔺' },
+  library: { name: 'مكتبة كبيرة', art: '📚' },
+  rides: { name: 'مدينة ألعاب', art: '🎢' },
+  pool: { name: 'مسبح', art: '🏊' },
+  'quran-day': { name: 'اليوم القرآني', art: '📖' },
+  lectures: { name: 'المحاضرات', art: '🎤' },
+  football: { name: 'مباراة كرة قدم', art: '⚽' },
+  fireworks: { name: 'ألعاب نارية', art: '🎆' },
+  race: { name: 'سباق سيارات', art: '🏎️' },
+  shark: { name: 'القرش', art: '🦈' },
+  lion: { name: 'الأسد', art: '🦁' },
+  camel: { name: 'الجمل', art: '🐪' },
+  'sort-basket': { name: 'سلة للأوراق', art: '📦📄' },
+  cake: { name: 'كعكة', art: '🎂' },
+  shoe: { name: 'حذاء', art: '👟' },
+  science: { name: 'العلم والمعرفة', art: '🔬💡' },
+  sleep: { name: 'النوم', art: '🛏️' },
+  shopping: { name: 'التسوق', art: '🛒' },
+  scientists: { name: 'العلماء', art: '👩‍🔬' },
+  toys: { name: 'الألعاب', art: '🧸' },
+  sweets: { name: 'الحلويات', art: '🍬' },
+  happy: { name: 'أفرح وأحبه', art: '😊' },
+  sad: { name: 'أحزن', art: '☹️' },
+} as const
+export type ItemId = keyof typeof ITEMS
+
+/** Behaviours from the book's pages, and a few more from everyday life, each pictured and named. */
 export const DEEDS = {
-  'help-neighbour': { name: 'مساعدة الجار', art: ['👵', '📦'], good: true },
-  study: { name: 'أذاكر دروسي في بيتي', art: ['📖', '✏️'], good: true },
-  'clean-area': { name: 'أنظف منطقتي', art: ['🧹', '🍂'], good: true },
-  'use-bin': { name: 'أرمي القمامة في السلة', art: ['🧃', '🗑️'], good: true },
-  'greet-neighbour': { name: 'أسلم على جيراني', art: ['👋', '🏡'], good: true },
-  'annoy-neighbour': { name: 'مضايقة الجار', art: ['🔨', '😣'], good: false },
-  'running-tap': { name: 'أترك الحنفية مفتوحة', art: ['🚰', '💦'], good: false },
-  litter: { name: 'أرمي القمامة في الشارع', art: ['🥤', '🛣️'], good: false },
-  'pick-flowers': { name: 'أقطف زهور الحديقة', art: ['🌷', '✂️'], good: false },
-  noise: { name: 'أصرخ وأزعج الجيران', art: ['📢', '😖'], good: false },
+  // عملة وطني
+  save: { name: 'أدخر جزءا من مصروفي', art: ['🫙', '🪙'], good: true, topic: 'money' },
+  wallet: { name: 'أحفظ نقودي في محفظتي', art: ['👛', '🪙'], good: true, topic: 'money' },
+  tear: { name: 'أمزق النقود', art: ['💵', '✂️'], good: false, topic: 'money' },
+  scribble: { name: 'أرسم على النقود', art: ['💵', '🖍️'], good: false, topic: 'money' },
+  // أبراج الكويت: the trip's medals
+  order: { name: 'احترام النظام', art: ['🚌', '👍'], good: true, topic: 'towers' },
+  seat: { name: 'أجلس في مقعدي', art: ['💺', '🚌'], good: true, topic: 'towers' },
+  guide: { name: 'أمشي مع المرشد', art: ['🚶', '🚩'], good: true, topic: 'towers' },
+  damage: { name: 'إتلاف الممتلكات', art: ['🪑', '💥'], good: false, topic: 'towers' },
+  walls: { name: 'الكتابة على الجدران', art: ['🖍️', '🧱'], good: false, topic: 'towers' },
+  'bus-litter': { name: 'رمي القمامة من الباص', art: ['🚌', '🥤'], good: false, topic: 'towers' },
+  // المسجد الكبير
+  'tissue-bin': { name: 'أرمي المنديل في السلة', art: ['🧻', '🗑️'], good: true, topic: 'mosque' },
+  quiet: { name: 'أحافظ على الهدوء', art: ['🤫', '🕌'], good: true, topic: 'mosque' },
+  'clean-mosque': { name: 'أحافظ على نظافة المسجد', art: ['✨', '🕌'], good: true, topic: 'mosque' },
+  'tissue-floor': { name: 'أترك المنديل على الأرض', art: ['🧻', '👇'], good: false, topic: 'mosque' },
+  shout: { name: 'أصرخ في المسجد', art: ['📢', '🕌'], good: false, topic: 'mosque' },
+  run: { name: 'أركض وألعب في المسجد', art: ['🏃', '⚽'], good: false, topic: 'mosque' },
+  // القصر الأحمر
+  'no-touch': { name: 'أتجنب لمس الآثار', art: ['🙅', '🏺'], good: true, topic: 'palace' },
+  'keep-order': { name: 'ألتزم بالنظام في الزيارة', art: ['🚶', '👍'], good: true, topic: 'palace' },
+  touch: { name: 'ألمس الآثار وأتلفها', art: ['✋', '🏺'], good: false, topic: 'palace' },
+  climb: { name: 'أتسلق الجدران القديمة', art: ['🧗', '🧱'], good: false, topic: 'palace' },
+  // المركز العلمي
+  recycle: { name: 'أعيد تدوير الأوراق', art: ['♻️', '📄'], good: true, topic: 'center' },
+  'tap-glass': { name: 'أضرب زجاج الأكواريوم', art: ['✊', '🐠'], good: false, topic: 'center' },
 } as const
 export type DeedId = keyof typeof DEEDS
 
-/** The Amir's achievements on page 29, and two landmarks that are not among them. */
-export const FEATS = {
-  university: { name: 'جامعة عبدالله السالم', emoji: '🎓' },
-  hospital: { name: 'مستشفى الصباح الجديد', emoji: '🏥' },
-  gulfcup: { name: 'كأس الخليج ٢٦', emoji: '🏆' },
-  refinery: { name: 'مصفاة الزور', emoji: '🏭' },
-  towers: { name: 'أبراج الكويت', emoji: '' },
-  mosque: { name: 'المسجد الكبير', emoji: '🕌' },
+const CITY = {
+  kuwait: 'في مدينة الكويت',
+  jahra: 'في مدينة الجهراء',
+  salmiya: 'في منطقة السالمية',
 } as const
-export type FeatId = keyof typeof FEATS
-type AchievementId = 'university' | 'hospital' | 'gulfcup' | 'refinery'
+type CityId = keyof typeof CITY
 
 // ── Clip ids ──────────────────────────────────────────────────────────────
 export const clip = {
-  num: (value: number) => `ar/n/${value}`,
   ui: (id: UiClip) => `ar/ui/${id}`,
 }
 
@@ -127,9 +194,11 @@ export interface Topic {
 }
 
 export const TOPICS: Topic[] = [
-  { id: 'amir', title: 'أمير وطني', page: 'ص ٢٧ – ٣٠', art: ['photo:amir'] },
-  { id: 'home', title: 'بيتي في وطني', page: 'ص ٣١ – ٣٤', art: ['🏘️', '🌴'] },
-  { id: 'flag', title: 'علم وطني', page: 'ص ٣٨ – ٤١', art: ['flag:kw'] },
+  { id: 'money', title: 'عملة وطني', page: 'ص ٤٨ – ٥١', art: ['🪙', '🫙'] },
+  { id: 'towers', title: 'أبراج الكويت', page: 'ص ٥٦ – ٥٩', art: ['towers'] },
+  { id: 'mosque', title: 'المسجد الكبير', page: 'ص ٦٠ – ٦٢', art: ['🕌'] },
+  { id: 'palace', title: 'القصر الأحمر', page: 'ص ٦٣ – ٦٦', art: ['🏰'] },
+  { id: 'center', title: 'المركز العلمي', page: 'ص ٦٧ – ٧١', art: ['🔬', '🦈'] },
 ]
 
 // ── Questions ─────────────────────────────────────────────────────────────
@@ -199,6 +268,11 @@ function drawn(question: Omit<Question, 'options' | 'answer' | 'explain'> & { ex
   }
 }
 
+/** A question with fixed answers; the first one is right. */
+function fixed(question: ReturnType<typeof base> & { subject?: ArtRef }, options: Option[], explain: Explanation[], fixedOrder = false): Question {
+  return { ...question, options, answer: options[0]!.id, explain, ...(fixedOrder ? { fixedOrder } : {}) }
+}
+
 const YES: Option = { id: 'yes', art: 'tf:yes', label: 'صح' }
 const NO: Option = { id: 'no', art: 'tf:no', label: 'خطأ' }
 
@@ -214,231 +288,290 @@ function statement(topic: TopicId, key: string, sentence: string, truth: boolean
   }
 }
 
-const textOption = (id: string, text: string): Option => ({ id, art: `txt:${text}`, label: text })
+const text = (id: string, words: string): Option => ({ id, art: `txt:${words}`, label: words })
+const snap = (id: SnapId): Option => ({ id: `s-${id}`, art: `snap:${id}`, label: SNAPS[id].name })
+const item = (id: ItemId): Option => ({ id: `i-${id}`, art: `item:${id}`, label: ITEMS[id].name })
+const city = (id: CityId): Option => text(`c-${id}`, CITY[id])
+const swatch = (id: ColourId): Option => ({ id: `w-${id}`, art: `swatch:${id}`, label: COLOURS[id].name })
+const deed = (id: DeedId): Option => ({ id: `b-${id}`, art: `deed:${id}`, label: DEEDS[id].name })
+const flag = (id: CountryId): Option => ({ id: `f-${id}`, art: `flag:${id}`, label: GULF[id] })
 
-// 1. أمير وطني ─────────────────────────────────────────────────────────────
-const featOption = (id: FeatId): Option => ({ id: `f-${id}`, art: `feat:${id}`, label: FEATS[id].name })
-
-/** «أضع نجمة على صورة إنجازات الأمير»: one achievement and two landmarks that are not. */
-function featPick(id: AchievementId, difficulty: number): Question {
-  return {
-    ...base(`feat-pick-${id}`, 'amir', 'pick', 'أي صورة من إنجازات الأمير؟', ['amir_achievements'], difficulty),
-    options: [featOption(id), featOption('towers'), featOption('mosque')],
-    answer: `f-${id}`,
-    explain: says(`${FEATS[id].name} من إنجازات أمير وطني`),
-  }
-}
-
-// 2. بيتي في وطني ──────────────────────────────────────────────────────────
-const placeOption = (id: PlaceId): Option => ({ id: `p-${id}`, art: `place:${id}`, label: PLACES[id].name })
-const placeName = (id: PlaceId): Option => textOption(`p-${id}`, PLACES[id].name)
-const otherPlaces = (id: PlaceId) => (Object.keys(PLACES) as PlaceId[]).filter((other) => other !== id)
-
-const PLACE_USE: Record<PlaceId, [string, string]> = {
-  school: ['أين نتعلم ونقرأ؟', 'نتعلم ونقرأ في المدرسة'],
-  mosque: ['أين نصلي؟', 'نصلي في المسجد'],
-  park: ['أين نلعب بين الأشجار؟', 'نلعب في الحديقة العامة'],
-  clinic: ['أين نذهب إذا مرضنا؟', 'إذا مرضنا نذهب إلى المركز الصحي'],
-  coop: ['أين نشتري الأغراض؟', 'نشتري الأغراض من الجمعية التعاونية'],
-  police: ['أين نجد الشرطة؟', 'الشرطة في المخفر'],
-  houses: ['أين نسكن مع أسرتنا؟', 'نسكن في المنازل السكنية'],
-}
-
-function placeUse(id: PlaceId, difficulty: number): Question {
-  const [prompt, fact] = PLACE_USE[id]
-  return drawn(
-    { ...base(`where-${id}`, 'home', 'pick', prompt, ['home_services'], difficulty), explain: says(fact) },
-    { right: [placeOption(id)], wrong: otherPlaces(id).map(placeOption), count: 2 },
-  )
-}
-
-function placeNameQ(id: PlaceId, difficulty: number): Question {
-  return drawn(
-    {
-      ...base(`name-${id}`, 'home', 'pick', 'ما اسم هذا المكان؟', ['home_services'], difficulty),
-      subject: `pic:${id}`,
-      explain: says(`هذا ${PLACES[id].name}`),
-    },
-    { right: [placeName(id)], wrong: otherPlaces(id).map(placeName), count: 2 },
-  )
-}
-
-const deedOption = (id: DeedId): Option => ({ id: `b-${id}`, art: `deed:${id}`, label: DEEDS[id].name })
-const GOOD = (Object.keys(DEEDS) as DeedId[]).filter((id) => DEEDS[id].good)
-const BAD = (Object.keys(DEEDS) as DeedId[]).filter((id) => !DEEDS[id].good)
-const deedFact = (name: string, good: boolean) => (good ? `${name}: عمل صحيح` : `${name}: عمل خطأ`)
+const deedsOf = (topic: TopicId, good: boolean) => (Object.keys(DEEDS) as DeedId[]).filter((id) => DEEDS[id].topic === topic && DEEDS[id].good === good)
+const deedFact = (name: string, good: boolean) => (good ? `${name}: سلوك صحيح` : `${name}: سلوك خطأ`)
 
 /** «أضع علامة ✓ أسفل السلوك الصحيح وعلامة ✗ أسفل السلوك الخاطئ». */
 function deedQ(id: DeedId, difficulty: number): Question {
-  const good = DEEDS[id].good
+  const { good, name, topic } = DEEDS[id]
   return {
-    ...base(`deed-${id}`, 'home', 'pick', 'صح أم خطأ؟', ['home_behaviour'], difficulty),
+    ...base(`deed-${id}`, topic, 'pick', 'صح أم خطأ؟', ['behaviour'], difficulty),
     subject: `deed:${id}`,
     options: [YES, NO],
     fixedOrder: true,
     answer: good ? 'yes' : 'no',
-    explain: says(deedFact(DEEDS[id].name, good)),
+    explain: says(deedFact(name, good)),
   }
 }
 
-function deedPick(side: 'good' | 'bad', key: string, difficulty: number): Question {
-  const [right, wrong] = side === 'good' ? [GOOD, BAD] : [BAD, GOOD]
+/** The book's «ألون النجمة / الميدالية» pages: two behaviours, one of them right. */
+function deedPick(topic: TopicId, key: string, prompt: string, difficulty: number, extraRight: DeedId[] = [], extraWrong: DeedId[] = []): Question {
   return drawn(
-    { ...base(`${side}-${key}`, 'home', 'pick', side === 'good' ? 'أي عمل صحيح؟' : 'أي عمل خطأ؟', ['home_behaviour'], difficulty) },
-    { right: right.map(deedOption), wrong: wrong.map(deedOption), count: 2, explain: (option) => says(deedFact(option.label, side === 'good')) },
+    { ...base(key, topic, 'pick', prompt, ['behaviour'], difficulty) },
+    {
+      right: [...deedsOf(topic, true), ...extraRight].map(deed),
+      wrong: [...deedsOf(topic, false), ...extraWrong].map(deed),
+      count: 1,
+      explain: (option) => says(deedFact(option.label, true)),
+    },
   )
 }
 
-// 3. علم وطني ──────────────────────────────────────────────────────────────
-const flagOption = (id: CountryId): Option => ({ id: `c-${id}`, art: `flag:${id}`, label: `علم ${GULF[id]}` })
-const kidOption = (id: CountryId): Option => ({ id: `k-${id}`, art: `kid:${id}`, label: `طفل يحمل علم ${GULF[id]}` })
-const swatchOption = (id: ColourId): Option => ({ id: `s-${id}`, art: `swatch:${id}`, label: COLOURS[id].name })
+/** Where is it? The three places of the unit: Kuwait City, Al Jahra and Salmiya. */
+function whereIs(topic: TopicId, name: string, place: CityId, difficulty: number, verb = 'يقع'): Question {
+  const others = (Object.keys(CITY) as CityId[]).filter((other) => other !== place)
+  return fixed(base('where', topic, 'pick', `أين ${verb} ${name}؟`, ['place'], difficulty), [city(place), ...others.map(city)], says(`${verb} ${name} ${CITY[place]}`))
+}
 
-function whichFlag(count: number, difficulty: number): Question {
+/** «ما اسم هذا المعلم؟»: a photo and three names. */
+function nameOf(topic: TopicId, key: string, prompt: string, photo: SnapId, right: string, wrong: string[], difficulty: number, fact?: string): Question {
   return drawn(
-    { ...base(`which-flag-${count + 1}`, 'flag', 'pick', 'أين علم الكويت؟', ['flag_gulf'], difficulty), explain: says(`علم وطني: ${FLAG_ORDER}`) },
-    { right: [flagOption('kw')], wrong: NEIGHBOURS.map(flagOption), count },
+    { ...base(key, topic, 'pick', prompt, ['landmark'], difficulty), subject: `snap:${photo}`, explain: says(fact ?? `هذا ${SNAPS[photo].name}`) },
+    { right: [text('right', right)], wrong: wrong.map((name, n) => text(`other-${n}`, name)), count: 2 },
   )
 }
 
-function whichKid(count: number, difficulty: number): Question {
-  return drawn(
-    { ...base(`which-kid-${count + 1}`, 'flag', 'pick', 'من يحمل علم الكويت؟', ['flag_gulf'], difficulty), explain: says(`علم وطني: ${FLAG_ORDER}`) },
-    { right: [kidOption('kw')], wrong: NEIGHBOURS.map(kidOption), count },
-  )
-}
-
-/** «أكمل تلوين علم وطني»: which colour fills the blank part? */
-function missingPart(colour: ColourId, difficulty: number): Question {
-  return {
-    ...base(`missing-${colour}`, 'flag', 'pick', 'ما لون الجزء الناقص؟', ['flag_colours'], difficulty),
-    subject: `flagpart:${colour}`,
-    options: FLAG_COLOURS.map(swatchOption),
-    answer: `s-${colour}`,
-    explain: says(`${COLOURS[colour].name} ${PLACE_IN_FLAG[colour]}`, FLAG_ORDER),
-  }
-}
-
-const flagxOption = (id: string, colours: string): Option => ({ id, art: `flagx:${colours}`, label: 'علم' })
-const WRONG_FLAGS = [
-  flagxOption('x-red-top', 'red,white,green,black'),
-  flagxOption('x-white-top', 'white,green,red,black'),
-  flagxOption('x-red-hoist', 'green,white,black,red'),
-  flagxOption('x-red-middle', 'green,red,white,black'),
-]
+const LANDMARKS = ['أبراج الكويت', 'المسجد الكبير', 'القصر الأحمر', 'المركز العلمي']
+const others = (name: string) => LANDMARKS.filter((other) => other !== name)
 
 export const QUESTIONS: Question[] = [
-  // 1. أمير وطني (pages 27–30)
-  {
-    ...base('portrait', 'amir', 'pick', 'أين صورة أمير وطني؟', ['amir_who'], d(15)),
-    options: [
-      { id: 'amir', art: 'photo:amir', label: 'صورة' },
-      { id: 'crown-prince', art: 'photo:crown-prince', label: 'صورة' },
-    ],
-    answer: 'amir',
-    explain: says(`هذا أمير وطني: ${AMIR.name}، حفظه الله`, `${AMIR.fullName}، أمير دولة الكويت`),
-  },
-  {
-    ...base('who', 'amir', 'pick', 'من هذا؟', ['amir_who'], d(10)),
-    subject: 'photo:amir',
-    options: [textOption('amir', 'أمير الكويت'), textOption('teacher', 'معلم'), textOption('doctor', 'طبيب')],
-    answer: 'amir',
-    explain: says(`هذا أمير وطني: ${AMIR.name}`),
-  },
+  // 1. عملة وطني (pages 48–51)
   drawn(
+    { ...base('which', 'money', 'pick', 'أين عملة وطني الكويت؟', ['currency'], d(15)) },
     {
-      ...base('first-name', 'amir', 'pick', 'اسم أمير وطني: الشيخ ...', ['amir_who'], d(30)),
-      subject: 'photo:amir',
-      explain: says(`أمير وطني: ${AMIR.name}`),
-    },
-    { right: [textOption('meshal', 'مشعل')], wrong: ['سالم', 'خالد', 'حمد', 'فيصل'].map((name, n) => textOption(`name-${n}`, name)), count: 2 },
-  ),
-  featPick('university', d(30)),
-  featPick('hospital', d(25)),
-  featPick('gulfcup', d(25)),
-  featPick('refinery', d(35)),
-  statement('amir', 'name', `أمير وطني هو ${AMIR.name}`, true, `صح: أمير وطني هو ${AMIR.name}`, d(15)),
-  statement('amir', 'loves', 'أمير وطني يحب وطنه', true, 'صح: أمير وطني يحب وطنه ويعمل من أجله', d(10)),
-  statement('amir', 'we-love', 'نحب أمير وطني ونحترمه', true, 'صح: نحب أمير وطني ونحترمه ونفتخر به', d(10)),
-  statement('amir', 'hospital', 'مستشفى الصباح الجديد من إنجازات أمير وطني', true, 'صح: مستشفى الصباح الجديد من إنجازات أمير وطني', d(25)),
-  statement('amir', 'teacher', 'أمير وطني معلم في المدرسة', false, `خطأ: ${AMIR.name} أمير دولة الكويت`, d(15)),
-  statement('amir', 'towers', 'أبراج الكويت من إنجازات أمير وطني', false, 'خطأ: من إنجازات أمير وطني مستشفى الصباح الجديد وجامعة عبدالله السالم', d(40)),
-
-  // 2. بيتي في وطني (pages 31–34)
-  placeUse('school', d(10)),
-  placeUse('mosque', d(10)),
-  placeUse('park', d(15)),
-  placeUse('clinic', d(20)),
-  placeUse('coop', d(25)),
-  placeUse('police', d(25)),
-  placeUse('houses', d(30)),
-  placeNameQ('school', d(20)),
-  placeNameQ('mosque', d(20)),
-  placeNameQ('clinic', d(30)),
-  placeNameQ('coop', d(30)),
-  ...(Object.keys(DEEDS) as DeedId[]).map((id) => deedQ(id, DEEDS[id].good ? d(10) : d(15))),
-  deedPick('good', 'a', d(15)),
-  deedPick('good', 'b', d(20)),
-  deedPick('bad', 'a', d(20)),
-  statement('home', 'clinic', 'إذا مرضنا نذهب إلى المركز الصحي', true, 'صح: إذا مرضنا نذهب إلى المركز الصحي', d(15)),
-  statement('home', 'coop-mosque', 'نشتري الأغراض من المسجد', false, 'خطأ: نشتري الأغراض من الجمعية التعاونية، ونصلي في المسجد', d(20)),
-
-  // 3. علم وطني (pages 38–41)
-  whichFlag(2, d(15)),
-  whichFlag(3, d(25)),
-  whichKid(2, d(20)),
-  whichKid(3, d(30)),
-  {
-    ...base('colour-count', 'flag', 'pick', 'كم لونا في علم وطني؟', ['flag_colours'], d(15)),
-    options: [
-      { id: 'n4', art: 'balloon:4:red', label: A(4) },
-      { id: 'n3', art: 'balloon:3:white', label: A(3) },
-      { id: 'n2', art: 'balloon:2:green', label: A(2) },
-      { id: 'n1', art: 'balloon:1:black', label: A(1) },
-    ],
-    answer: 'n4',
-    explain: [{ text: 'علم وطني له ٤ ألوان: الأخضر والأبيض والأحمر والأسود', clips: [clip.ui('count-is'), clip.num(4)] }],
-  },
-  {
-    ...base('colour-set', 'flag', 'pick', 'أين ألوان علم وطني؟', ['flag_colours'], d(25)),
-    options: [
-      { id: 'set-4', art: 'swatches:green,white,red,black', label: 'أربعة ألوان' },
-      { id: 'set-3', art: 'swatches:green,white,red', label: 'ثلاثة ألوان' },
-      { id: 'set-2', art: 'swatches:green,red', label: 'لونان' },
-      { id: 'set-1', art: 'swatches:white', label: 'لون واحد' },
-    ],
-    answer: 'set-4',
-    explain: says('ألوان علم وطني: الأخضر والأبيض والأحمر والأسود'),
-  },
-  drawn(
-    { ...base('colour-in', 'flag', 'pick', 'أي لون في علم وطني؟', ['flag_colours'], d(15)) },
-    {
-      right: FLAG_COLOURS.map(swatchOption),
-      wrong: (['blue', 'yellow', 'orange'] as ColourId[]).map(swatchOption),
+      right: [snap('kwd-1'), snap('kwd-half'), snap('kwd-quarter')],
+      wrong: [snap('qar-1'), snap('sar-20')],
       count: 2,
-      explain: (option) => says(`${option.label} من ألوان علم وطني`, 'ألوان علم وطني: الأخضر والأبيض والأحمر والأسود'),
+      explain: () => says('الدينار الكويتي عملة وطني الكويت', 'الريال القطري والريال السعودي من دول الخليج'),
     },
   ),
-  missingPart('green', d(25)),
-  missingPart('white', d(30)),
-  missingPart('red', d(25)),
-  missingPart('black', d(30)),
-  drawn(
-    { ...base('right-colours', 'flag', 'pick', 'أي علم ألوانه صحيحة؟', ['flag_colours'], d(35)), explain: says(FLAG_ORDER) },
-    { right: [flagxOption('x-right', 'green,white,red,black')], wrong: WRONG_FLAGS, count: 2 },
+  fixed(base('one-dinar', 'money', 'pick', 'أين الدينار الواحد؟', ['currency_notes'], d(30)), [snap('kwd-1'), snap('kwd-half'), snap('kwd-quarter')], says('الدينار الواحد مكتوب عليه: واحد')),
+  fixed(base('half-dinar', 'money', 'pick', 'أين نصف الدينار؟', ['currency_notes'], d(35)), [snap('kwd-half'), snap('kwd-1'), snap('kwd-quarter')], says('نصف الدينار مكتوب عليه: نصف دينار')),
+  fixed(base('quarter-dinar', 'money', 'pick', 'أين ربع الدينار؟', ['currency_notes'], d(40)), [snap('kwd-quarter'), snap('kwd-1'), snap('kwd-half')], says('ربع الدينار مكتوب عليه: ربع دينار')),
+  fixed(
+    base('official', 'money', 'pick', 'ما عملة دولة الكويت؟', ['currency'], d(20)),
+    [text('dinar', 'الدينار الكويتي'), text('riyal', 'الريال'), text('dirham', 'الدرهم')],
+    says('الدينار الكويتي هو العملة الرسمية لدولة الكويت'),
   ),
-  {
-    ...base('respect', 'flag', 'pick', 'كيف نحترم علم وطني؟', ['flag_respect'], d(15)),
-    options: [textOption('stand', 'نقف له بافتخار'), textOption('floor', 'نرميه على الأرض'), textOption('scribble', 'نرسم عليه')],
-    answer: 'stand',
-    explain: says('نحترم علم وطني، ونقف له بافتخار'),
-  },
-  statement('flag', 'four', 'علم وطني له أربعة ألوان', true, 'صح: الأخضر والأبيض والأحمر والأسود', d(15)),
-  statement('flag', 'three', 'علم وطني له ثلاثة ألوان', false, 'خطأ: علم وطني له أربعة ألوان', d(20)),
-  statement('flag', 'green-top', 'اللون الأخضر فوق في علم وطني', true, `صح: ${FLAG_ORDER}`, d(25)),
-  statement('flag', 'red-top', 'اللون الأحمر فوق في علم وطني', false, `خطأ: ${FLAG_ORDER}`, d(30)),
-  statement('flag', 'respect', 'نحترم علم وطني', true, 'صح: نحترم علم وطني ونقف له بافتخار', d(10)),
-  statement('flag', 'floor', 'نترك علم وطني على الأرض', false, 'خطأ: نحافظ على علم وطني ونرفعه عاليا', d(15)),
+  fixed(
+    { ...base('coin-name', 'money', 'pick', 'العملة المعدنية اسمها:', ['currency_kinds'], d(25)), subject: 'snap:fils-100' },
+    [text('fils', 'فلس'), text('dinar', 'دينار')],
+    says('العملة المعدنية يطلق عليها: فلس', 'العملة الورقية يطلق عليها: دينار'),
+  ),
+  fixed(
+    { ...base('note-name', 'money', 'pick', 'العملة الورقية اسمها:', ['currency_kinds'], d(25)), subject: 'snap:kwd-1' },
+    [text('dinar', 'دينار'), text('fils', 'فلس')],
+    says('العملة الورقية يطلق عليها: دينار', 'العملة المعدنية يطلق عليها: فلس'),
+  ),
+  fixed(base('coin-pick', 'money', 'pick', 'أين العملة المعدنية؟', ['currency_kinds'], d(15)), [snap('fils-100'), snap('kwd-1')], says('العملة المعدنية: فلس، والعملة الورقية: دينار')),
+  fixed(
+    base('save-where', 'money', 'pick', 'أين يدخر أحمد مصروفه؟', ['saving'], d(15)),
+    [item('jar'), item('bin'), item('sea')],
+    says('يدخر أحمد جزءا من مصروفه في الحصالة، لينفقه عند الحاجة'),
+  ),
+  fixed(base('save-grows', 'money', 'pick', 'الادخار ينمو مثل:', ['saving'], d(20)), [item('plant'), item('stone'), item('ice')], says('نتعلم من صديقنا أحمد أن الادخار ينمو مثل النبات')),
+  fixed(base('buy-with', 'money', 'pick', 'بماذا نشتري الخبز؟', ['currency_use'], d(15)), [item('money'), item('leaves'), item('sand')], says('نشتري الخبز والحليب بالنقود: بالدينار والفلس')),
+  drawn(
+    { ...base('shop', 'money', 'pick', 'ماذا تشتري دانة بالدينار؟', ['currency_use'], d(10)) },
+    {
+      right: (['bread', 'milk', 'juice', 'biscuit', 'cupcake'] as ItemId[]).map(item),
+      wrong: (['moon', 'sun', 'cloud', 'sea'] as ItemId[]).map(item),
+      count: 2,
+      explain: (option) => says(`تشتري دانة ${option.label} من الجمعية بالدينار`),
+    },
+  ),
+  deedPick('money', 'keep-money', 'كيف نحافظ على عملة وطني؟', d(15)),
+  statement('money', 'dinar', 'الدينار الكويتي عملة وطني', true, 'صح: الدينار الكويتي هو العملة الرسمية لدولة الكويت', d(10)),
+  statement('money', 'coin-fils', 'العملة المعدنية اسمها فلس', true, 'صح: العملة المعدنية فلس، والعملة الورقية دينار', d(20)),
+  statement('money', 'coin-dinar', 'العملة المعدنية اسمها دينار', false, 'خطأ: العملة المعدنية اسمها فلس، والعملة الورقية اسمها دينار', d(25)),
+  statement('money', 'riyal', 'الريال عملة وطني الكويت', false, 'خطأ: عملة وطني الكويت هي الدينار الكويتي', d(20)),
+  statement('money', 'saving', 'ادخار جزء من المصروف سلوك جميل', true, 'صح: أحمد يدخر جزءا من مصروفه لينفقه عند الحاجة', d(15)),
+  deedQ('save', d(10)),
+  deedQ('wallet', d(15)),
+  deedQ('tear', d(10)),
+  deedQ('scribble', d(15)),
+
+  // 2. أبراج الكويت (pages 56–59)
+  fixed(
+    base('landmark', 'towers', 'pick', 'أين معلم من معالم وطني؟', ['landmark_gulf'], d(15)),
+    [snap('towers-2'), snap('khalifa'), snap('kingdom')],
+    says('أبراج الكويت من معالم وطني', 'برج خليفة في الإمارات، وبرج المملكة في السعودية'),
+  ),
+  nameOf('towers', 'name', 'ما اسم هذا المعلم؟', 'towers', 'أبراج الكويت', [...others('أبراج الكويت'), 'برج خليفة'], d(15), 'هذه أبراج الكويت، معلم سياحي مميز في وطني'),
+  fixed(
+    { ...base('count', 'towers', 'pick', 'كم برجا في أبراج الكويت؟', ['landmark'], d(15)), subject: 'towers' },
+    [
+      { id: 'n3', art: 'balloon:3:blue', label: A(3) },
+      { id: 'n2', art: 'balloon:2:green', label: A(2) },
+      { id: 'n4', art: 'balloon:4:red', label: A(4) },
+      { id: 'n1', art: 'balloon:1:orange', label: A(1) },
+    ],
+    says('أبراج الكويت ثلاثة أبراج تطل على البحر'),
+  ),
+  whereIs('towers', 'أبراج الكويت', 'kuwait', d(25), 'تقع'),
+  fixed(base('sea', 'towers', 'pick', 'أبراج الكويت تطل على:', ['landmark'], d(20)), [item('sea'), item('desert'), item('mountain')], says('أبراج الكويت تطل على البحر')),
+  fixed(
+    { ...base('missing', 'towers', 'pick', 'ما الناقص في الصورة؟', ['landmark'], d(20)), subject: 'towers:blank' },
+    [item('ball'), item('square'), item('triangle')],
+    says('في أبراج الكويت كرات زرقاء جميلة'),
+  ),
+  deedPick('towers', 'medal', 'أي ميدالية فيها السلوك الصحيح؟', d(15)),
+  fixed(
+    { ...base('khalifa-country', 'towers', 'pick', 'في أي دولة برج خليفة؟', ['landmark_gulf'], d(35)), subject: 'snap:khalifa' },
+    [flag('ae'), flag('kw'), flag('sa')],
+    says('برج خليفة في الإمارات، وأبراج الكويت في وطني'),
+  ),
+  fixed(
+    { ...base('kingdom-country', 'towers', 'pick', 'في أي دولة برج المملكة؟', ['landmark_gulf'], d(35)), subject: 'snap:kingdom' },
+    [flag('sa'), flag('kw'), flag('ae')],
+    says('برج المملكة في السعودية، وأبراج الكويت في وطني'),
+  ),
+  statement('towers', 'tourist', 'أبراج الكويت معلم سياحي في وطني', true, 'صح: أبراج الكويت معلم سياحي مميز في بلادي الكويت', d(10)),
+  statement('towers', 'three', 'أبراج الكويت ثلاثة أبراج', true, 'صح: أبراج الكويت ثلاثة أبراج تطل على البحر', d(15)),
+  statement('towers', 'khalifa', 'برج خليفة من معالم الكويت', false, 'خطأ: برج خليفة في الإمارات، وأبراج الكويت في وطني', d(30)),
+  statement('towers', 'jahra', 'أبراج الكويت في مدينة الجهراء', false, 'خطأ: تقع أبراج الكويت في مدينة الكويت', d(30)),
+  statement('towers', 'order', 'نحترم النظام في الرحلة', true, 'صح: نحترم النظام في الرحلة، ونحافظ على الممتلكات', d(10)),
+  deedQ('order', d(10)),
+  deedQ('damage', d(15)),
+  deedQ('walls', d(15)),
+
+  // 3. المسجد الكبير (pages 60–62)
+  fixed(
+    { ...base('title', 'mosque', 'pick', 'ما العنوان المناسب للصورة؟', ['landmark'], d(15)), subject: 'snap:grand-mosque' },
+    [text('grand', 'المسجد الكبير'), text('haram', 'المسجد الحرام')],
+    says('هذا المسجد الكبير في وطني الكويت'),
+  ),
+  drawn(
+    { ...base('which', 'mosque', 'pick', 'أين المسجد الكبير؟', ['landmark'], d(20)), explain: says('المسجد الكبير أكبر مسجد في وطني') },
+    { right: [snap('grand-mosque')], wrong: [snap('red-palace'), snap('aquarium'), snap('palace-cannon')], count: 2 },
+  ),
+  fixed(
+    base('city', 'mosque', 'pick', 'يقع المسجد الكبير في مدينة:', ['place'], d(20)),
+    [text('kuwait', 'الكويت'), text('jahra', 'الجهراء')],
+    says('يقع المسجد الكبير في مدينة الكويت'),
+  ),
+  fixed(base('biggest', 'mosque', 'pick', 'ما حجم المسجد الكبير؟', ['landmark'], d(20)), [text('big', 'أكبر مسجد في وطني'), text('small', 'أصغر مسجد في وطني')], says('المسجد الكبير أكبر مسجد في وطني')),
+  drawn(
+    { ...base('eid', 'mosque', 'pick', 'أين يصلي أحمد العيد؟', ['landmark'], d(15)), explain: says('أحمد متحمس لصلاة العيد في المسجد الكبير') },
+    { right: [snap('grand-mosque')], wrong: [snap('aquarium'), snap('imax'), snap('red-palace')], count: 2 },
+  ),
+  fixed(base('library', 'mosque', 'pick', 'ماذا يضم المسجد الكبير؟', ['mosque_role'], d(25)), [item('library'), item('rides'), item('pool')], says('يضم المسجد الكبير مكتبة كبيرة، ويجمع المسلمين')),
+  drawn(
+    { ...base('activity', 'mosque', 'pick', 'أي نشاط في المسجد الكبير؟', ['mosque_role'], d(25)) },
+    {
+      right: [item('quran-day'), item('lectures')],
+      wrong: [item('football'), item('fireworks'), item('race')],
+      count: 2,
+      explain: () => says('من أنشطة المسجد الكبير: المحاضرات، والبرامج المفيدة مثل اليوم القرآني'),
+    },
+  ),
+  deedPick('mosque', 'star', 'أي سلوك صحيح في المسجد؟', d(15)),
+  fixed(base('feeling', 'mosque', 'pick', 'كيف أشعر تجاه المسجد الكبير؟', ['mosque_role'], d(10)), [item('happy'), item('sad')], says('نحب المسجد الكبير ونفرح به')),
+  nameOf('mosque', 'inside', 'هذه صورة من داخل:', 'mosque-inside', 'المسجد الكبير', ['المركز العلمي', 'القصر الأحمر'], d(30), 'هذه صورة من داخل المسجد الكبير'),
+  statement('mosque', 'biggest', 'المسجد الكبير أكبر مسجد في وطني', true, 'صح: المسجد الكبير أكبر مسجد في وطني الكويت', d(15)),
+  statement('mosque', 'religious', 'المسجد الكبير معلم ديني', true, 'صح: المسجد الكبير معلم ديني مهم في وطني', d(20)),
+  statement('mosque', 'jahra', 'المسجد الكبير في مدينة الجهراء', false, 'خطأ: يقع المسجد الكبير في مدينة الكويت', d(30)),
+  statement('mosque', 'quiet', 'نحافظ على الهدوء في المسجد', true, 'صح: احترام المسجد واجب علينا', d(10)),
+  statement('mosque', 'gathers', 'المسجد الكبير يجمع المسلمين', true, 'صح: المسجد الكبير يجمع المسلمين ويقوي الروابط', d(20)),
+  deedQ('tissue-bin', d(10)),
+  deedQ('tissue-floor', d(10)),
+  deedQ('quiet', d(10)),
+  deedQ('shout', d(15)),
+
+  // 4. القصر الأحمر (pages 63–66)
+  nameOf('palace', 'name', 'ما اسم هذا المعلم؟', 'red-palace', 'القصر الأحمر', others('القصر الأحمر'), d(15), 'هذا القصر الأحمر، معلم تاريخي في وطني'),
+  drawn(
+    { ...base('which', 'palace', 'pick', 'أين القصر الأحمر؟', ['landmark'], d(20)), explain: says('القصر الأحمر في مدينة الجهراء، والطين الأحمر يغطي جدرانه') },
+    { right: [snap('red-palace')], wrong: [snap('grand-mosque'), snap('aquarium'), snap('mosque-inside')], count: 2 },
+  ),
+  whereIs('palace', 'القصر الأحمر', 'jahra', d(20)),
+  fixed(base('mud', 'palace', 'pick', 'بني القصر الأحمر بالطين:', ['palace'], d(15)), [swatch('red'), swatch('blue'), swatch('green')], says('تم بناء القصر الأحمر بالطين الأحمر')),
+  drawn(
+    { ...base('cookie', 'palace', 'pick', 'أي بسكويت فيه معلومة صحيحة؟', ['palace'], d(30)) },
+    {
+      right: [
+        { id: 'k-jahra', art: 'cookie:يقع القصر الأحمر في مدينة الجهراء', label: 'القصر الأحمر في الجهراء' },
+        { id: 'k-touch', art: 'cookie:نتجنب لمس الآثار في الأماكن التاريخية', label: 'نتجنب لمس الآثار' },
+        { id: 'k-mud', art: 'cookie:الطين الأحمر يغطي جدران القصر', label: 'الطين الأحمر يغطي جدرانه' },
+      ],
+      wrong: [
+        { id: 'k-religious', art: 'cookie:القصر الأحمر معلم ديني', label: 'القصر الأحمر معلم ديني' },
+        { id: 'k-salmiya', art: 'cookie:يقع القصر الأحمر في السالمية', label: 'يقع القصر في السالمية' },
+        { id: 'k-glass', art: 'cookie:جدران القصر الأحمر من الزجاج', label: 'جدران القصر من الزجاج' },
+      ],
+      count: 2,
+      explain: (option) => says(`صح: ${(option.art.slice(7))}`),
+    },
+  ),
+  fixed(base('kind', 'palace', 'pick', 'القصر الأحمر معلم:', ['palace'], d(30)), [text('history', 'تاريخي'), text('religion', 'ديني')], says('القصر الأحمر معلم تاريخي، والمسجد الكبير معلم ديني')),
+  fixed(
+    { ...base('chant', 'palace', 'pick', 'أكمل: بحب الكويت نلتحم و...', ['palace'], d(25)), subject: 'say:هنا القصر الأحمر شامخا يفتخر' },
+    [text('win', 'ننتصر'), text('sleep', 'ننام'), text('play', 'نلعب')],
+    says('هنا القصر الأحمر شامخا يفتخر، بحب الكويت نلتحم وننتصر'),
+  ),
+  nameOf('palace', 'door', 'هذا باب:', 'palace-door', 'القصر الأحمر', ['المسجد الكبير', 'المركز العلمي'], d(30), 'هذا باب القصر الأحمر في مدينة الجهراء'),
+  nameOf('palace', 'cannon', 'أين هذه المدافع؟', 'palace-cannon', 'في القصر الأحمر', ['في المسجد الكبير', 'في المركز العلمي'], d(30), 'هذه مدافع القصر الأحمر، معلم تاريخي في وطني'),
+  deedPick('palace', 'visit', 'كيف نزور الأماكن التاريخية؟', d(15)),
+  statement('palace', 'jahra', 'القصر الأحمر في مدينة الجهراء', true, 'صح: يقع القصر الأحمر في مدينة الجهراء', d(15)),
+  statement('palace', 'mud', 'جدران القصر الأحمر من الطين الأحمر', true, 'صح: الطين الأحمر يغطي جدران القصر الأحمر', d(20)),
+  statement('palace', 'salmiya', 'القصر الأحمر في منطقة السالمية', false, 'خطأ: يقع القصر الأحمر في مدينة الجهراء', d(25)),
+  statement('palace', 'heritage', 'نحافظ على تراث وطني', true, 'صح: نحافظ على تاريخ وطني وتراثه', d(15)),
+  statement('palace', 'break', 'نلمس الآثار ونكسرها', false, 'خطأ: في الأماكن التاريخية نلتزم بالنظام، ولا نلمس الآثار', d(10)),
+  deedQ('no-touch', d(10)),
+  deedQ('touch', d(10)),
+  deedQ('climb', d(15)),
+
+  // 5. المركز العلمي (pages 67–71)
+  fixed(
+    base('sea-hall', 'center', 'pick', 'أين تعيش الكائنات البحرية؟', ['center_halls'], d(20)),
+    [snap('aquarium-2'), snap('imax-2'), snap('discovery')],
+    says('الكائنات البحرية تعيش في الأكواريوم في المركز العلمي'),
+  ),
+  fixed(
+    base('screen-hall', 'center', 'pick', 'أين نشاهد العروض على الشاشة؟', ['center_halls'], d(25)),
+    [snap('imax-2'), snap('aquarium-2'), snap('discovery')],
+    says('في سينما آي ماكس نشاهد عروضا مفيدة وشيقة'),
+  ),
+  fixed(
+    base('robot-hall', 'center', 'pick', 'أين نادي الروبوت للأطفال؟', ['center_halls'], d(35)),
+    [snap('discovery'), snap('imax-2'), snap('aquarium-2')],
+    says('في قاعة الاستكشاف اشترك أحمد في نادي الروبوت للأطفال'),
+  ),
+  whereIs('center', 'المركز العلمي', 'salmiya', d(25)),
+  fixed(
+    { ...base('aquarium-sees', 'center', 'pick', 'ماذا نشاهد في الأكواريوم؟', ['center_halls'], d(10)), subject: 'snap:aquarium' },
+    [item('shark'), item('lion'), item('camel')],
+    says('في الأكواريوم نشاهد القرش والكائنات البحرية المدهشة'),
+  ),
+  nameOf('center', 'imax-name', 'ما اسم هذا القسم؟', 'imax', 'سينما آي ماكس', ['الأكواريوم', 'قاعة الاستكشاف'], d(30), 'هذه سينما آي ماكس في المركز العلمي'),
+  nameOf('center', 'aquarium-name', 'ما اسم هذا القسم؟', 'aquarium', 'الأكواريوم', ['سينما آي ماكس', 'قاعة الاستكشاف'], d(20), 'هذا الأكواريوم في المركز العلمي'),
+  fixed(
+    { ...base('robot-light', 'center', 'pick', 'بأي لون يضيء روبوت أحمد؟', ['center_robot'], d(30)), subject: '🤖' },
+    [swatch('green'), swatch('red'), swatch('blue')],
+    says('الروبوت المضيء يضيء بالأخضر عندما يقوم الطفل بعمل جيد'),
+  ),
+  fixed(
+    base('tissue-box', 'center', 'pick', 'ماذا نصنع من علبة المناديل؟', ['center_recycle'], d(25)),
+    [item('sort-basket'), item('cake'), item('shoe')],
+    says('نصنع من علبة المناديل المستعملة سلة للنفايات الورقية'),
+  ),
+  fixed(base('place-for', 'center', 'pick', 'المركز العلمي مكان:', ['center_halls'], d(15)), [item('science'), item('sleep'), item('shopping')], says('المركز العلمي مكان الإبداع والمعرفة والمتعة')),
+  fixed(base('respect', 'center', 'pick', 'نقدر العلم و...', ['center_value'], d(20)), [item('scientists'), item('toys'), item('sweets')], says('نقدر العلم والعلماء')),
+  statement('center', 'salmiya', 'المركز العلمي في منطقة السالمية', true, 'صح: يقع المركز العلمي في منطقة السالمية', d(20)),
+  statement('center', 'shark', 'نشاهد القرش في الأكواريوم', true, 'صح: في الأكواريوم نشاهد القرش والكائنات البحرية', d(10)),
+  statement('center', 'imax-sea', 'الكائنات البحرية في سينما آي ماكس', false, 'خطأ: الكائنات البحرية في الأكواريوم', d(25)),
+  statement('center', 'recycle', 'إعادة التدوير تخدم وطني', true, 'صح: إعادة التدوير تخدم وطني ومستقبلي', d(15)),
+  statement('center', 'jahra', 'المركز العلمي في مدينة الجهراء', false, 'خطأ: يقع المركز العلمي في منطقة السالمية', d(25)),
+  deedQ('recycle', d(10)),
+  deedQ('tap-glass', d(15)),
 ]
 
 // ── Narration ─────────────────────────────────────────────────────────────
@@ -450,7 +583,6 @@ export const UI_CLIPS = {
   review: 'خلنا نتذكر مع بعض…',
   'done-great': 'واو! نتيجة رائعة!',
   'done-good': 'حلو! نتدرب مرة ثانية… ونصير أقوى.',
-  'count-is': 'العدد',
   'cheer-1': 'كفو!',
   'cheer-2': 'ما شاء الله! صح.',
   'cheer-3': 'واو! جواب صح!',
@@ -494,8 +626,7 @@ export function bare(text: string): string {
 }
 
 export function audioCues(): AudioCue[] {
-  const ar = (id: string, text: string): AudioCue => ({ id, text: bare(text), voice: 'ar' })
-  return [ar(clip.num(4), 'أربعة.'), ...(Object.keys(UI_CLIPS) as UiClip[]).map((id) => ar(clip.ui(id), UI_CLIPS[id]))]
+  return (Object.keys(UI_CLIPS) as UiClip[]).map((id) => ({ id: clip.ui(id), text: bare(UI_CLIPS[id]), voice: 'ar' }))
 }
 
 /** Every clip a round needs, so it can be loaded before the first question. */

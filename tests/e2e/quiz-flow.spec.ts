@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
-import { QUESTIONS } from '../../src/data/catalog'
+import { QUESTIONS, SNAPS } from '../../src/data/catalog'
 import { PRACTICE_SIZE, TEST_SIZE } from '../../src/domain/round'
 import { answer, noHorizontalScroll, start } from './helpers'
 
-test('home lists the three lessons and the mock test, in Arabic RTL', async ({ page }) => {
+test('home lists the five lessons of the card in the book’s order, and the mock test, in Arabic RTL', async ({ page }) => {
   await start(page)
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  await expect(page.locator('.topic-card')).toHaveCount(3)
-  await expect(page.locator('.topic-card-title')).toHaveText(['أمير وطني', 'بيتي في وطني', 'علم وطني'])
+  await expect(page.locator('.topic-card')).toHaveCount(5)
+  await expect(page.locator('.topic-card-title')).toHaveText(['عملة وطني', 'أبراج الكويت', 'المسجد الكبير', 'القصر الأحمر', 'المركز العلمي'])
   await expect(page.locator('.test-banner')).toBeVisible()
   await expect(page.locator('.preview-badge').first()).toBeVisible()
   await noHorizontalScroll(page)
@@ -15,17 +15,17 @@ test('home lists the three lessons and the mock test, in Arabic RTL', async ({ p
 
 test('a lesson starts its questions straight away, read on screen', async ({ page }) => {
   await start(page)
-  await page.locator('.topic-card[data-topic="amir"]').click()
+  await page.locator('.topic-card[data-topic="money"]').click()
   await expect(page.locator('section.question')).toBeVisible()
   await expect(page.locator('.learn-card, .mode-card')).toHaveCount(0)
   // Nothing new was recorded, so the question has no replay button.
   await expect(page.locator('.prompt-row button')).toHaveCount(0)
 })
 
-test('a full round of the flag gives feedback, stars and a review of misses', async ({ page }) => {
+test('a full round of the Red Palace gives feedback, stars and a review of misses', async ({ page }) => {
   test.setTimeout(120_000)
   await start(page)
-  await page.locator('.topic-card[data-topic="flag"]').click()
+  await page.locator('.topic-card[data-topic="palace"]').click()
   for (let n = 0; n < PRACTICE_SIZE; n += 1) {
     const correct = n !== 2 && n !== 5
     const question = await answer(page, correct)
@@ -38,7 +38,7 @@ test('a full round of the flag gives feedback, stars and a review of misses', as
   await expect(page.locator('.results-number')).toHaveText('٦')
   await expect(page.locator('.review-item')).toHaveCount(2)
   await page.getByRole('button', { name: /الدروس/ }).click()
-  await expect(page.locator('.topic-card[data-topic="flag"] .star-icon.is-filled')).toHaveCount(2)
+  await expect(page.locator('.topic-card[data-topic="palace"] .star-icon.is-filled')).toHaveCount(2)
 })
 
 test('«صح» comes before «خطأ», on the right where reading starts', async ({ page }) => {
@@ -46,7 +46,7 @@ test('«صح» comes before «خطأ», on the right where reading starts', asyn
   await start(page)
   let seen = 0
   for (let round = 0; round < 4 && seen === 0; round += 1) {
-    await page.locator('.topic-card[data-topic="home"]').click()
+    await page.locator('.topic-card[data-topic="mosque"]').click()
     for (let n = 0; n < PRACTICE_SIZE; n += 1) {
       // Wait for the previous question to finish leaving.
       await expect(page.locator('section.question')).toHaveCount(1)
@@ -67,7 +67,7 @@ test('«صح» comes before «خطأ», on the right where reading starts', asyn
   expect(seen).toBeGreaterThan(0)
 })
 
-test('the mock test mixes all three lessons', async ({ page }) => {
+test('the mock test mixes all five lessons', async ({ page }) => {
   test.setTimeout(120_000)
   await start(page)
   await page.locator('.test-banner').click()
@@ -77,26 +77,46 @@ test('the mock test mixes all three lessons', async ({ page }) => {
     topics.add(question.topic)
     await page.locator('.next-button').click()
   }
-  expect(topics.size).toBe(3)
-  await expect(page.locator('.results-number')).toHaveText('١٢')
+  expect(topics.size).toBe(5)
+  await expect(page.locator('.results-number')).toHaveText('١٥')
 })
 
-test('the portraits load', async ({ page }) => {
+test('the book’s photos load', async ({ page }) => {
   await start(page)
-  await page.locator('.topic-card[data-topic="amir"]').click()
+  await page.locator('.topic-card[data-topic="center"]').click()
   await expect(page.locator('.topic-card')).toHaveCount(0)
-  const loaded = await page.evaluate(async () => {
+  const loaded = await page.evaluate(async (ids) => {
     const base = document.baseURI
-    const sizes = await Promise.all(['amir', 'crown-prince'].map(async (id) => (await fetch(new URL(`photos/${id}.jpg`, base))).status))
-    return sizes
-  })
-  expect(loaded).toEqual([200, 200])
+    return Promise.all(ids.map(async (id) => (await fetch(new URL(`photos/${id}.jpg`, base))).status))
+  }, Object.keys(SNAPS))
+  expect(loaded).toEqual(Object.keys(SNAPS).map(() => 200))
+})
+
+test('a photo answer shows the picture, never its name', async ({ page }) => {
+  test.setTimeout(120_000)
+  await start(page)
+  await page.locator('.topic-card[data-topic="center"]').click()
+  let seen = 0
+  for (let n = 0; n < PRACTICE_SIZE; n += 1) {
+    await expect(page.locator('section.question')).toHaveCount(1)
+    const snaps = page.locator('section.question .option .art-snap img')
+    if ((await snaps.count()) > 0) {
+      await expect(page.locator('section.question .option .card-name')).toHaveCount(0)
+      await expect
+        .poll(() => snaps.evaluateAll((nodes) => nodes.every((node) => (node as HTMLImageElement).complete && (node as HTMLImageElement).naturalWidth > 100)))
+        .toBe(true)
+      seen += 1
+    }
+    await answer(page, true)
+    await page.locator('.next-button').click()
+  }
+  expect(seen).toBeGreaterThan(0)
 })
 
 test('every lesson fits the screen', async ({ page }) => {
   test.setTimeout(120_000)
   await start(page)
-  for (const topic of ['amir', 'home', 'flag']) {
+  for (const topic of ['money', 'towers', 'mosque', 'palace', 'center']) {
     await page.locator(`.topic-card[data-topic="${topic}"]`).click()
     for (let n = 0; n < 5; n += 1) {
       await answer(page, true)

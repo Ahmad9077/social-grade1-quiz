@@ -1,20 +1,17 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  AMIR,
   CHEERS,
   DEEDS,
-  FEATS,
-  FLAG_COLOURS,
   QUESTIONS,
   QUIZ_ID,
   RETRIES,
+  SNAPS,
   TOPICS,
   audioCues,
   clip,
   roundClips,
   type DeedId,
-  type FeatId,
   type Question,
 } from '../../src/data/catalog'
 import { PRACTICE_SIZE, TEST_PLAN } from '../../src/domain/round'
@@ -30,9 +27,10 @@ describe('question bank', () => {
 
   it('keeps every published question key', () => {
     const keys = new Set(QUESTIONS.map((q) => q.key))
-    const permanent = fs.readFileSync('integration/seed-social-grade1.sql', 'utf8').match(/'[a-z]+:[a-z0-9-]+'/g) ?? []
+    // The profile rows of the seed: one per question, with its permanent key.
+    const permanent = [...fs.readFileSync('integration/seed-social-grade1.sql', 'utf8').matchAll(/\('social-grade1', '([a-z]+:[a-z0-9-]+)'/g)].map((match) => match[1]!)
     expect(permanent.length).toBe(QUESTIONS.length)
-    for (const key of permanent) expect(keys.has(key.slice(1, -1)), key).toBe(true)
+    for (const key of permanent) expect(keys.has(key), key).toBe(true)
   })
 
   it('has unique, well-formed permanent keys', () => {
@@ -42,7 +40,7 @@ describe('question bank', () => {
   })
 
   it('has a big enough bank for fresh rounds in every lesson', () => {
-    expect(TOPICS.map((t) => t.id)).toEqual(['amir', 'home', 'flag'])
+    expect(TOPICS.map((t) => t.id)).toEqual(['money', 'towers', 'mosque', 'palace', 'center'])
     for (const topic of TOPICS) {
       const count = QUESTIONS.filter((q) => q.topic === topic.id).length
       expect(count, topic.id).toBeGreaterThanOrEqual(PRACTICE_SIZE + 4)
@@ -72,11 +70,6 @@ describe('question bank', () => {
     expect(QUESTIONS.filter((q) => q.kind === 'match')).toEqual([])
   })
 
-  it('has a picture for every portrait', () => {
-    const photos = new Set(QUESTIONS.flatMap((q) => [q.subject ?? '', ...q.options.map((o) => o.art)]).filter((art) => art.startsWith('photo:')))
-    expect(photos.size).toBe(2)
-    for (const art of photos) expect(fs.existsSync(`public/photos/${art.slice(6)}.jpg`), art).toBe(true)
-  })
 
   it('has adaptive difficulty in the Hub range with skill tags', () => {
     for (const q of QUESTIONS) {
@@ -88,61 +81,81 @@ describe('question bank', () => {
   })
 })
 
-describe('the book «وطني ١», pages 27 to 41', () => {
-  it('knows the Amir: his portrait and his name', () => {
-    expect(right(byKey('amir:portrait')).art).toBe('photo:amir')
-    expect(right(byKey('amir:who')).label).toBe('أمير الكويت')
-    expect(right(byKey('amir:first-name')).label).toBe('مشعل')
-    expect(AMIR.name).toBe('الشيخ مشعل الأحمد الصباح')
+describe('the book «وطني ١»: «عملة وطني» pages 48–51 and «معالم وطني» pages 56–71', () => {
+  it('follows the school card: the dinar lesson, then the unit\'s four landmarks in the book\'s order', () => {
+    expect(TOPICS.map((t) => [t.title, t.page])).toEqual([
+      ['عملة وطني', 'ص ٤٨ – ٥١'],
+      ['أبراج الكويت', 'ص ٥٦ – ٥٩'],
+      ['المسجد الكبير', 'ص ٦٠ – ٦٢'],
+      ['القصر الأحمر', 'ص ٦٣ – ٦٦'],
+      ['المركز العلمي', 'ص ٦٧ – ٧١'],
+    ])
   })
 
-  it("stars the Amir's achievements, never the Kuwait Towers", () => {
-    for (const feat of ['university', 'hospital', 'gulfcup', 'refinery'] as FeatId[]) {
-      expect(FEATS[feat].name.length).toBeGreaterThan(0)
-      expect(byKey(`amir:feat-pick-${feat}`).answer).toBe(`f-${feat}`)
+  it('knows the money: the dinar is the country\'s, coins are فلس and notes are دينار', () => {
+    const which = byKey('money:which').draw!
+    for (const option of which.right) expect(option.art, option.id).toMatch(/^snap:kwd-/)
+    for (const option of which.wrong) expect(option.art, option.id).not.toMatch(/^snap:kwd-/)
+    expect(right(byKey('money:one-dinar')).art).toBe('snap:kwd-1')
+    expect(right(byKey('money:half-dinar')).art).toBe('snap:kwd-half')
+    expect(right(byKey('money:quarter-dinar')).art).toBe('snap:kwd-quarter')
+    expect(right(byKey('money:official')).label).toBe('الدينار الكويتي')
+    expect(right(byKey('money:coin-name')).label).toBe('فلس')
+    expect(right(byKey('money:note-name')).label).toBe('دينار')
+    expect(right(byKey('money:save-grows')).label).toBe('النبات')
+    expect(byKey('money:say-coin-dinar').answer).toBe('no')
+  })
+
+  it('places each landmark where the book does', () => {
+    expect(right(byKey('towers:where')).label).toBe('في مدينة الكويت')
+    expect(right(byKey('mosque:city')).label).toBe('الكويت')
+    expect(right(byKey('palace:where')).label).toBe('في مدينة الجهراء')
+    expect(right(byKey('center:where')).label).toBe('في منطقة السالمية')
+    for (const key of ['towers:where', 'palace:where', 'center:where']) expect(byKey(key).options).toHaveLength(3)
+  })
+
+  it('tells Kuwait Towers from the other Gulf towers', () => {
+    expect(right(byKey('towers:landmark')).art).toBe('snap:towers-2')
+    expect(right(byKey('towers:khalifa-country')).art).toBe('flag:ae')
+    expect(right(byKey('towers:kingdom-country')).art).toBe('flag:sa')
+    expect(right(byKey('towers:count')).label).toBe('٣')
+    expect(byKey('towers:say-khalifa').answer).toBe('no')
+  })
+
+  it('knows the mosque, the red palace and the scientific centre', () => {
+    expect(right(byKey('mosque:title')).label).toBe('المسجد الكبير')
+    expect(right(byKey('palace:mud')).art).toBe('swatch:red')
+    expect(right(byKey('palace:kind')).label).toBe('تاريخي')
+    expect(right(byKey('palace:chant')).label).toBe('ننتصر')
+    expect(right(byKey('center:sea-hall')).art).toBe('snap:aquarium-2')
+    expect(right(byKey('center:screen-hall')).art).toBe('snap:imax-2')
+    expect(right(byKey('center:robot-hall')).art).toBe('snap:discovery')
+    expect(right(byKey('center:robot-light')).art).toBe('swatch:green')
+    const cookies = byKey('palace:cookie').draw!
+    expect(cookies.right.map((o) => o.id)).toEqual(['k-jahra', 'k-touch', 'k-mud'])
+    expect(cookies.wrong.map((o) => o.id)).toEqual(['k-religious', 'k-salmiya', 'k-glass'])
+  })
+
+  it('judges behaviour as the book does, and offers one right and one wrong behaviour at a time', () => {
+    for (const id of Object.keys(DEEDS) as DeedId[]) {
+      const q = QUESTIONS.find((entry) => entry.key === `${DEEDS[id].topic}:deed-${id}`)
+      if (q) expect(q.answer, id).toBe(DEEDS[id].good ? 'yes' : 'no')
     }
-    expect(byKey('amir:say-towers').answer).toBe('no')
-  })
-
-  it('matches each service of the area with its use', () => {
-    const use: Record<string, string> = { school: 'نتعلم', mosque: 'نصلي', park: 'نلعب', clinic: 'مرضنا', coop: 'نشتري', police: 'الشرطة', houses: 'نسكن' }
-    for (const [place, word] of Object.entries(use)) {
-      const q = byKey(`home:where-${place}`)
-      expect(q.answer).toBe(`p-${place}`)
-      expect(q.prompt, q.key).toContain(word)
-    }
-  })
-
-  it('judges behaviour as the book does: helping and studying are right, troubling a neighbour and wasting water are wrong', () => {
-    expect(DEEDS['help-neighbour'].good && DEEDS.study.good && DEEDS['clean-area'].good).toBe(true)
-    expect(DEEDS['annoy-neighbour'].good || DEEDS['running-tap'].good).toBe(false)
-    for (const id of Object.keys(DEEDS) as DeedId[]) expect(byKey(`home:deed-${id}`).answer).toBe(DEEDS[id].good ? 'yes' : 'no')
-    for (const q of QUESTIONS.filter((entry) => /^home:(good|bad)-/.test(entry.key))) {
-      const good = q.key.startsWith('home:good')
-      for (const option of q.draw!.right) expect(DEEDS[option.id.slice(2) as DeedId].good, `${q.key} ${option.id}`).toBe(good)
-      for (const option of q.draw!.wrong) expect(DEEDS[option.id.slice(2) as DeedId].good, `${q.key} ${option.id}`).toBe(!good)
-    }
-  })
-
-  it('knows the flag: four colours, green on top, white, red, black by the pole', () => {
-    expect(FLAG_COLOURS).toEqual(['green', 'white', 'red', 'black'])
-    expect(right(byKey('flag:colour-count')).label).toBe('٤')
-    expect(right(byKey('flag:colour-set')).art).toBe('swatches:green,white,red,black')
-    for (const colour of FLAG_COLOURS) expect(byKey(`flag:missing-${colour}`).answer).toBe(`s-${colour}`)
-    const flags = byKey('flag:right-colours').draw!
-    expect(flags.right.map((o) => o.art)).toEqual(['flagx:green,white,red,black'])
-    for (const option of flags.wrong) expect(option.art).not.toBe('flagx:green,white,red,black')
-    const colours = byKey('flag:colour-in').draw!
-    for (const option of colours.right) expect(FLAG_COLOURS).toContain(option.id.slice(2))
-    for (const option of colours.wrong) expect(FLAG_COLOURS).not.toContain(option.id.slice(2))
-  })
-
-  it('finds Kuwait among the Gulf flags', () => {
-    for (const key of ['flag:which-flag-3', 'flag:which-flag-4', 'flag:which-kid-3', 'flag:which-kid-4']) {
+    expect(DEEDS.order.good && DEEDS['tissue-bin'].good && DEEDS['no-touch'].good && DEEDS.save.good).toBe(true)
+    expect(DEEDS.damage.good || DEEDS['tissue-floor'].good || DEEDS.touch.good || DEEDS.tear.good).toBe(false)
+    for (const key of ['money:keep-money', 'towers:medal', 'mosque:star', 'palace:visit']) {
       const q = byKey(key)
-      expect(q.draw!.right.map((o) => o.art)).toEqual([key.includes('kid') ? 'kid:kw' : 'flag:kw'])
-      expect(q.draw!.wrong.some((o) => o.art.endsWith(':kw')), key).toBe(false)
+      expect(q.options, key).toHaveLength(2)
+      for (const option of q.draw!.right) expect(DEEDS[option.id.slice(2) as DeedId].good, `${key} ${option.id}`).toBe(true)
+      for (const option of q.draw!.wrong) expect(DEEDS[option.id.slice(2) as DeedId].good, `${key} ${option.id}`).toBe(false)
     }
+  })
+
+  it('has a photo file for every picture from the book, and no unused photo', () => {
+    const used = new Set(QUESTIONS.flatMap((q) => [q.subject ?? '', ...q.options.map((o) => o.art), ...(q.draw ? [...q.draw.right, ...q.draw.wrong].map((o) => o.art) : [])]).filter((art) => art.startsWith('snap:')).map((art) => art.slice(5)))
+    expect([...used].sort()).toEqual(Object.keys(SNAPS).sort())
+    for (const id of Object.keys(SNAPS)) expect(fs.existsSync(`public/photos/${id}.jpg`), id).toBe(true)
+    expect(fs.readdirSync('public/photos').sort()).toEqual(Object.keys(SNAPS).map((id) => `${id}.jpg`).sort())
   })
 })
 
@@ -218,7 +231,7 @@ describe('narration', () => {
 
   it('records nothing new: no spoken question, only the shared phrases', () => {
     for (const q of QUESTIONS) expect(q.ask, q.key).toEqual([])
-    expect(audioCues()).toHaveLength(23)
+    expect(audioCues()).toHaveLength(21)
     expect(fs.existsSync('scripts/generate-audio.py')).toBe(false)
   })
 
