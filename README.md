@@ -52,6 +52,8 @@ Wednesday 9 December 2026) lists the same lessons, so the questions and the mock
 ## Status
 Published 30 November 2026 at https://haya-nt3lm.com/social-grade1-quiz/ (Hub migration 034); it replaced the first test (the Amir, my home, the flag). Not assigned to any account by Claude.
 
+سعود's edition: published 6 December 2026 at https://haya-nt3lm.com/social-grade1-quiz/saud/ (Hub quiz `social-grade1-saud`, migration 039), after the user approved its preview. Not put in his group or assigned to any account by Claude.
+
 ## Development
 ```bash
 npm install
