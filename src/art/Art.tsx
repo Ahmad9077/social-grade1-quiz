@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { APP_ROOT } from '../edition'
+import { SAUDI_FLAG_BOX, SAUDI_FLAG_SHAPES, SAUDI_GREEN } from './saudiFlag'
 import { A, COLOURS, DEEDS, ITEMS, SNAPS, type ColourId, type CountryId, type DeedId, type ItemId, type SnapId } from '../data/catalog'
 
 interface ArtProps {
@@ -158,15 +159,14 @@ function Flag({ country }: { country: CountryId }) {
       return <KuwaitShape colours={{ top: 'green', middle: 'white', bottom: 'red', hoist: 'black' }} />
     case 'sa':
       return (
-        <svg className="flag-svg" viewBox="0 0 90 60">
-          <rect width="90" height="60" fill="#006c35" />
-          <text x="45" y="29" className="flag-script" textAnchor="middle" fill="#fff" textLength="70" lengthAdjust="spacingAndGlyphs">
-            لا إله إلا الله محمد رسول الله
-          </text>
-          <path d="M22 40 Q 24 37.6 27 38.6 L 64 38.6 L 64 40.6 L 27 40.6 Z" fill="#fff" />
-          <rect x="64" y="37.4" width="2" height="4.4" fill="#fff" />
-          <rect x="66" y="38.9" width="5" height="1.4" fill="#fff" />
-          {frame(90, 60)}
+        <svg className="flag-svg" viewBox={SAUDI_FLAG_BOX}>
+          <rect x="-128" width="768" height="512" fill={SAUDI_GREEN} />
+          <g fillRule="evenodd">
+            {SAUDI_FLAG_SHAPES.map((shape, index) => (
+              <path key={index} fill={shape.fill} d={shape.d} />
+            ))}
+          </g>
+          <rect x="-124" y="4" width="760" height="504" fill="none" stroke={INK} strokeWidth="8" />
         </svg>
       )
     case 'qa':

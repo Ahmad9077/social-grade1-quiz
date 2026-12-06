@@ -20,13 +20,15 @@
 // read on screen; the voice is Maryam's shared phrases (cheers, kind words, results).
 // Questions with a `draw` take new wrong answers (and sometimes a new right one) every round,
 // so attempts keep changing. Wording never speaks to a girl or a boy. Question keys are
-// permanent Hub identifiers. This file is self-contained so Node scripts can import it directly.
+// permanent Hub identifiers. Node scripts import this file directly; the reading texts are in voiced.ts beside it.
 //
 // Editions: the site is published as more than one Hub quiz. The main edition is the family's
 // own Grade 1 quiz. `saud` is for the Hub group of سعود: his school's card (second
 // test, Wednesday 9 December 2026) lists the same lessons, so it has the same questions under a
 // quiz id of its own (its own results, stars and assignments), and Maryam's lines there speak to
 // a boy, with his name now and then. Its page is saud/index.html.
+
+import { VOICED } from './voiced.ts'
 
 export const QUIZ_ID = 'social-grade1'
 
@@ -631,11 +633,13 @@ export interface Edition {
   title: string
   /** Its page under the site's address. */
   path: string
+  /** Layla reads every question and its written answers aloud. */
+  narrated: boolean
 }
 
 export const EDITIONS: Record<EditionId, Edition> = {
-  main: { id: 'main', quizId: QUIZ_ID, title: 'الاجتماعيات - الأول الابتدائي', path: '' },
-  saud: { id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/' },
+  main: { id: 'main', quizId: QUIZ_ID, title: 'الاجتماعيات - الأول الابتدائي', path: '', narrated: false },
+  saud: { id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/', narrated: true },
 }
 
 /** The moments Maryam speaks at. */
@@ -690,8 +694,8 @@ export function lines(moment: Moment, edition: EditionId = 'main'): Cheer[] {
 export interface AudioCue {
   id: string
   text: string
-  /** `ar`: Kuwaiti (Maryam), without diacritics. */
-  voice: 'ar'
+  /** `ar`: Kuwaiti (Maryam), without diacritics · `fs`: Modern Standard Arabic (Layla), with diacritics. */
+  voice: 'ar' | 'fs'
 }
 
 export function bare(text: string): string {
@@ -708,8 +712,84 @@ export function saudCues(): AudioCue[] {
   return (Object.keys(SAUD_LINES) as Moment[]).flatMap((moment) => SAUD_LINES[moment].map((text, n) => ({ id: saudClip(moment, n), text: bare(text), voice: 'ar' as const })))
 }
 
+// ── Reading the questions aloud ───────────────────────────────────────────
+/** A short stable id for a text, so the same words are recorded once wherever they appear. */
+export function textId(text: string): string {
+  let hash = 0x811c9dc5
+  for (const char of text) {
+    hash ^= char.codePointAt(0)!
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+  return hash.toString(16).padStart(8, '0')
+}
+
+/** Layla's clip of some written words. */
+export const readClip = (words: string) => `fs/s/${textId(words)}`
+
+/**
+ * The words written on a tile or in the question's bubble: a sentence, a word, «صح» or «خطأ»,
+ * a name under a drawing, a colour's name, a balloon's number. Photos, flags and plain drawings
+ * have nothing written, so nothing is read for them.
+ */
+export function wordsOf(art: ArtRef): string | null {
+  const [kind, ...rest] = art.split(':')
+  const value = rest.join(':')
+  switch (kind) {
+    case 'txt':
+    case 'say':
+    case 'cookie':
+    case 'medal':
+      return value
+    case 'tf':
+      return value === 'yes' ? YES.label : NO.label
+    case 'item':
+      return ITEMS[value as ItemId].name
+    case 'deed':
+      return DEEDS[value as DeedId].name
+    case 'swatch':
+      return COLOURS[value as ColourId].name
+    case 'balloon':
+      return A(Number(rest[0]))
+    default:
+      return null
+  }
+}
+
+/**
+ * The question as it is read aloud: the question itself, the sentence or behaviour it asks
+ * about, then each written answer while its tile lights up. A line to complete («أكمل…»)
+ * comes after the line before it.
+ */
+export function narrate(question: Question): Question {
+  const about = question.subject ? wordsOf(question.subject) : null
+  const asked = [readClip(question.prompt), ...(about ? [readClip(about)] : [])]
+  const read = (option: Option): Option => {
+    const words = wordsOf(option.art)
+    return words ? { ...option, clip: readClip(words) } : option
+  }
+  return { ...question, ask: question.prompt.startsWith('أكمل') ? asked.reverse() : asked, options: question.options.map(read) }
+}
+
+/** Everything written in the questions, as Layla reads it. */
+export function laylaCues(): AudioCue[] {
+  const written = new Set<string>()
+  for (const question of QUESTIONS) {
+    written.add(question.prompt)
+    const tiles = [...question.options, ...(question.draw ? [...question.draw.right, ...question.draw.wrong] : [])].map((option) => option.art)
+    for (const art of [question.subject ?? '', ...tiles]) {
+      const words = wordsOf(art)
+      if (words) written.add(words)
+    }
+  }
+  return [...written].map((words) => {
+    const text = VOICED[words]
+    if (!text) throw new Error(`No reading text for «${words}» in src/data/voiced.ts`)
+    return { id: readClip(words), text, voice: 'fs' as const }
+  })
+}
+
 export function audioCues(): AudioCue[] {
-  return [...sharedCues(), ...saudCues()]
+  return [...sharedCues(), ...saudCues(), ...laylaCues()]
 }
 
 /** Every clip a round needs, so it can be loaded before the first question. */

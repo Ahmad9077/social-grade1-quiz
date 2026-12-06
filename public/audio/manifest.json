@@ -4,6 +4,11 @@
       "id": "w0uhBAmNIG5kUDeaFEsA",
       "name": "Maryam Essa - Kuwaiti Calm & Warm",
       "language": "ar"
+    },
+    "fs": {
+      "id": "g3YpdjT1OTh9cunaumJs",
+      "name": "Layla - Modern Arabic",
+      "language": "ar"
     }
   },
   "model": "eleven_v4",
@@ -12,7 +17,7 @@
     "similarity_boost": 0.8,
     "style": 0.2
   },
-  "note": "ar/ui/*: copied from the math quiz (same text, same hash), never recorded here. ar/ui/saud/*: recorded for سعود's edition by scripts/generate-audio.py.",
+  "note": "ar/ui/*: copied from the math quiz (same text, same hash), never recorded here. ar/ui/saud/*: Maryam's lines for سعود's edition. fs/s/*: every question and written answer read by Layla for the narrated edition. Both recorded by scripts/generate-audio.py.",
   "clips": {
     "ar/ui/cheer-1": {
       "text": "كفو!",
@@ -295,6 +300,1134 @@
       "hash": "6f0e1e0d8271b73e",
       "durationMs": 2550,
       "bytes": 20940
+    },
+    "fs/s/024e1f9e": {
+      "text": "نُقَدِّرُ العِلْمَ وَ",
+      "hash": "92148cc3c9e3acdd",
+      "durationMs": 1751,
+      "bytes": 14671
+    },
+    "fs/s/03ba2a87": {
+      "text": "اليَوْمُ القُرْآنِيّ",
+      "hash": "d0bde1bae850677c",
+      "durationMs": 1840,
+      "bytes": 15298
+    },
+    "fs/s/040fda0d": {
+      "text": "العُمْلَةُ المَعْدِنِيَّةُ اسْمُها فِلْس",
+      "hash": "c857214eb58735e9",
+      "durationMs": 3440,
+      "bytes": 28046
+    },
+    "fs/s/078a8d7d": {
+      "text": "مَدينَةُ أَلْعاب",
+      "hash": "2116b2efa3977807",
+      "durationMs": 1708,
+      "bytes": 14253
+    },
+    "fs/s/0827d21d": {
+      "text": "الكائِناتُ البَحْرِيَّةُ في سينَما آيْ ماكْس",
+      "hash": "74a07ec98d6651b3",
+      "durationMs": 3000,
+      "bytes": 24493
+    },
+    "fs/s/08592000": {
+      "text": "بُرْجُ خَليفَة",
+      "hash": "5d8b7cdaef76d151",
+      "durationMs": 1235,
+      "bytes": 10492
+    },
+    "fs/s/0a22f2f0": {
+      "text": "كَمْ بُرْجًا في أَبْراجِ الكُوَيْت؟",
+      "hash": "3258d274b13098ab",
+      "durationMs": 2214,
+      "bytes": 18224
+    },
+    "fs/s/0dd7594e": {
+      "text": "الرِّيال",
+      "hash": "f7cd7ee0d6265066",
+      "durationMs": 1020,
+      "bytes": 8820
+    },
+    "fs/s/0e7a2e02": {
+      "text": "أَوْراقُ الشَّجَر",
+      "hash": "1f57f1be1ec127fa",
+      "durationMs": 1486,
+      "bytes": 12372
+    },
+    "fs/s/10cb4bae": {
+      "text": "الشَّمْس",
+      "hash": "8c100cf5116cf321",
+      "durationMs": 1120,
+      "bytes": 9447
+    },
+    "fs/s/10cb8dfd": {
+      "text": "أَيُّ بَسْكَويتٍ فيهِ مَعْلومَةٌ صَحيحَة؟",
+      "hash": "600d8697c4c70719",
+      "durationMs": 3164,
+      "bytes": 25956
+    },
+    "fs/s/11a2d40e": {
+      "text": "دينار",
+      "hash": "0e4341f8e374b851",
+      "durationMs": 935,
+      "bytes": 7984
+    },
+    "fs/s/1275c053": {
+      "text": "الصَّحْراء",
+      "hash": "3dff8497c074e6ea",
+      "durationMs": 1360,
+      "bytes": 11536
+    },
+    "fs/s/14be80fb": {
+      "text": "أَيْنَ نادي الرّوبوتِ لِلأَطْفال؟",
+      "hash": "f79e9905a477cac5",
+      "durationMs": 2230,
+      "bytes": 18433
+    },
+    "fs/s/15fd135f": {
+      "text": "أَبْراجُ الكُوَيْتِ في مَدينَةِ الجَهْراء",
+      "hash": "7525dcf2f8512766",
+      "durationMs": 2720,
+      "bytes": 22403
+    },
+    "fs/s/17b7ad5a": {
+      "text": "الأَخْضَر",
+      "hash": "b8bc9c935fb25e86",
+      "durationMs": 1120,
+      "bytes": 9447
+    },
+    "fs/s/1b2062f0": {
+      "text": "جُدْرانُ القَصْرِ الأَحْمَرِ مِنَ الطّينِ الأَحْمَر",
+      "hash": "c318a8d2e4e35027",
+      "durationMs": 3561,
+      "bytes": 29091
+    },
+    "fs/s/1b723214": {
+      "text": "سَلَّةُ القُمامَة",
+      "hash": "76197ad4df9fe244",
+      "durationMs": 1557,
+      "bytes": 12999
+    },
+    "fs/s/1be883a9": {
+      "text": "القَصْرُ الأَحْمَرُ مَعْلَمٌ دينِيّ",
+      "hash": "b3b51f9c946f4657",
+      "durationMs": 2880,
+      "bytes": 23657
+    },
+    "fs/s/1c2ed9bf": {
+      "text": "النُّقود",
+      "hash": "2e478c837e22e98a",
+      "durationMs": 1120,
+      "bytes": 9447
+    },
+    "fs/s/1e11df3c": {
+      "text": "ما اسْمُ هذا القِسْم؟",
+      "hash": "45a5f23f2aef1970",
+      "durationMs": 1552,
+      "bytes": 12999
+    },
+    "fs/s/1e80afbd": {
+      "text": "مُباراةُ كُرَةِ قَدَم",
+      "hash": "9667f65a5b9b4b91",
+      "durationMs": 2128,
+      "bytes": 17597
+    },
+    "fs/s/1ea1ebc7": {
+      "text": "النَّوْم",
+      "hash": "f3d1db5492230ac7",
+      "durationMs": 1016,
+      "bytes": 8611
+    },
+    "fs/s/1f5dfe52": {
+      "text": "أَبْراجُ الكُوَيْتِ مَعْلَمٌ سِياحِيٌّ في وَطَني",
+      "hash": "d127fabed87b7f75",
+      "durationMs": 3796,
+      "bytes": 30972
+    },
+    "fs/s/22d0ce3a": {
+      "text": "مَسْبَح",
+      "hash": "abbf54b06ac70f82",
+      "durationMs": 933,
+      "bytes": 7984
+    },
+    "fs/s/23822eca": {
+      "text": "نَحْتَرِمُ النِّظامَ في الرِّحْلَة",
+      "hash": "1eb2d5ad1d5f3ab3",
+      "durationMs": 2160,
+      "bytes": 17806
+    },
+    "fs/s/259eed79": {
+      "text": "نُحافِظُ عَلى الهُدوءِ في المَسْجِد",
+      "hash": "ec55610fddcb42ff",
+      "durationMs": 2752,
+      "bytes": 22612
+    },
+    "fs/s/25f9f748": {
+      "text": "أُعيدُ تَدْويرَ الأَوْراق",
+      "hash": "3f8172957653dc0a",
+      "durationMs": 2110,
+      "bytes": 17388
+    },
+    "fs/s/26473c25": {
+      "text": "أَصْغَرُ مَسْجِدٍ في وَطَني",
+      "hash": "52a118793cabc25b",
+      "durationMs": 2234,
+      "bytes": 18433
+    },
+    "fs/s/26b18a6f": {
+      "text": "الأَلْعاب",
+      "hash": "fa6a8762f33955a0",
+      "durationMs": 1200,
+      "bytes": 10074
+    },
+    "fs/s/27059e4d": {
+      "text": "أَلْعابٌ نارِيَّة",
+      "hash": "1f753796526ff528",
+      "durationMs": 1735,
+      "bytes": 14462
+    },
+    "fs/s/2b131906": {
+      "text": "في مِنْطَقَةِ السّالِمِيَّة",
+      "hash": "7d6b86206580bb3d",
+      "durationMs": 1804,
+      "bytes": 15089
+    },
+    "fs/s/313b98ad": {
+      "text": "كَعْكَة",
+      "hash": "8a1d49c9715f7722",
+      "durationMs": 825,
+      "bytes": 7148
+    },
+    "fs/s/326c85ad": {
+      "text": "أَكْمِلْ: بِحُبِّ الكُوَيْتِ نَلْتَحِمْ وَ",
+      "hash": "78b740d90f15f255",
+      "durationMs": 3473,
+      "bytes": 28255
+    },
+    "fs/s/327bd9e6": {
+      "text": "أَيْنَ المَسْجِدُ الكَبير؟",
+      "hash": "d5ca952784ae50f6",
+      "durationMs": 1920,
+      "bytes": 15925
+    },
+    "fs/s/32a6a759": {
+      "text": "يَقَعُ المَسْجِدُ الكَبيرُ في مَدينَة",
+      "hash": "991ee1ccd24bf26c",
+      "durationMs": 2775,
+      "bytes": 22821
+    },
+    "fs/s/34a741da": {
+      "text": "العُمْلَةُ المَعْدِنِيَّةُ اسْمُها دينار",
+      "hash": "2ea8fb5324279850",
+      "durationMs": 3238,
+      "bytes": 26374
+    },
+    "fs/s/36586500": {
+      "text": "المَسْجِدُ الكَبير",
+      "hash": "2b2ff29586daa441",
+      "durationMs": 1753,
+      "bytes": 14671
+    },
+    "fs/s/377a2016": {
+      "text": "المَسْجِدُ الكَبيرُ مَعْلَمٌ دينِيّ",
+      "hash": "279ce36e4b6135b0",
+      "durationMs": 3001,
+      "bytes": 24493
+    },
+    "fs/s/37ebf492": {
+      "text": "الحَصّالَة",
+      "hash": "e036e76b5743ac19",
+      "durationMs": 1240,
+      "bytes": 10492
+    },
+    "fs/s/37f86bd3": {
+      "text": "أَيْنَ رُبْعُ الدّينار؟",
+      "hash": "ace176ac4d205424",
+      "durationMs": 1496,
+      "bytes": 12581
+    },
+    "fs/s/38f470b8": {
+      "text": "العِلْمُ وَالمَعْرِفَة",
+      "hash": "4a902631ca854285",
+      "durationMs": 1961,
+      "bytes": 16343
+    },
+    "fs/s/393a235b": {
+      "text": "في المَرْكَزِ العِلْمِيّ",
+      "hash": "6df1d3bf51a4b402",
+      "durationMs": 1760,
+      "bytes": 14671
+    },
+    "fs/s/3cd85dae": {
+      "text": "ماذا نَصْنَعُ مِنْ عُلْبَةِ المَناديل؟",
+      "hash": "da7d1af509bb7463",
+      "durationMs": 2537,
+      "bytes": 20940
+    },
+    "fs/s/3d46414c": {
+      "text": "الغَيْمَة",
+      "hash": "e33b6a11e87f56f2",
+      "durationMs": 1053,
+      "bytes": 9029
+    },
+    "fs/s/3f2adcea": {
+      "text": "هُنا القَصْرُ الأَحْمَرُ شامِخًا يَفْتَخِر",
+      "hash": "50649a541fdf2301",
+      "durationMs": 3689,
+      "bytes": 30136
+    },
+    "fs/s/3fa1ae5e": {
+      "text": "أَبْراجُ الكُوَيْت",
+      "hash": "db24b7298fb0bb29",
+      "durationMs": 1537,
+      "bytes": 12790
+    },
+    "fs/s/3fc96f99": {
+      "text": "أُمَزِّقُ النُّقود",
+      "hash": "eef373d2787066e9",
+      "durationMs": 1676,
+      "bytes": 14044
+    },
+    "fs/s/40763900": {
+      "text": "في أَيِّ دَوْلَةٍ بُرْجُ المَمْلَكَة؟",
+      "hash": "39ec4090339088e3",
+      "durationMs": 2475,
+      "bytes": 20314
+    },
+    "fs/s/40c2042c": {
+      "text": "في القَصْرِ الأَحْمَر",
+      "hash": "f22212aeeefc74fb",
+      "durationMs": 1600,
+      "bytes": 13417
+    },
+    "fs/s/41d8a140": {
+      "text": "أَيْنَ يَدَّخِرُ أَحْمَدُ مَصْروفَه؟",
+      "hash": "a37cac8760b53b77",
+      "durationMs": 2528,
+      "bytes": 20732
+    },
+    "fs/s/42e8c2b7": {
+      "text": "المَرْكَزُ العِلْمِيُّ في مَدينَةِ الجَهْراء",
+      "hash": "3074f2282ae6c42a",
+      "durationMs": 3040,
+      "bytes": 24911
+    },
+    "fs/s/4415f7d9": {
+      "text": "أَرْسُمُ عَلى النُّقود",
+      "hash": "9e85f8c1a90d8dad",
+      "durationMs": 1862,
+      "bytes": 15507
+    },
+    "fs/s/45f8f61e": {
+      "text": "عَصير",
+      "hash": "458fac589639cf7a",
+      "durationMs": 1005,
+      "bytes": 8611
+    },
+    "fs/s/47cc8dc3": {
+      "text": "يَقَعُ القَصْرُ الأَحْمَرُ في مَدينَةِ الجَهْراء",
+      "hash": "bf36532f8281fe43",
+      "durationMs": 3572,
+      "bytes": 29091
+    },
+    "fs/s/4a34bebc": {
+      "text": "البَحْر",
+      "hash": "a29437a511e18bc3",
+      "durationMs": 1040,
+      "bytes": 8820
+    },
+    "fs/s/4d067d4a": {
+      "text": "الدِّرْهَم",
+      "hash": "2f4a6d26656e6dc6",
+      "durationMs": 968,
+      "bytes": 8402
+    },
+    "fs/s/4dcec1bf": {
+      "text": "ما حَجْمُ المَسْجِدِ الكَبير؟",
+      "hash": "00a01bb5e6a489c4",
+      "durationMs": 2099,
+      "bytes": 17388
+    },
+    "fs/s/4e033ac4": {
+      "text": "ما النّاقِصُ في الصّورَة؟",
+      "hash": "c44f8c1fd20dffb7",
+      "durationMs": 1603,
+      "bytes": 13417
+    },
+    "fs/s/4fd7d19b": {
+      "text": "هذِهِ صورَةٌ مِنْ داخِل",
+      "hash": "05a6c837c20451bb",
+      "durationMs": 2376,
+      "bytes": 19478
+    },
+    "fs/s/4fe18476": {
+      "text": "حَليب",
+      "hash": "e7624a4ac49099e9",
+      "durationMs": 918,
+      "bytes": 7984
+    },
+    "fs/s/54a6e5b3": {
+      "text": "نَنْتَصِر",
+      "hash": "b068d3db1905251c",
+      "durationMs": 1121,
+      "bytes": 9447
+    },
+    "fs/s/54feab37": {
+      "text": "إِتْلافُ المُمْتَلَكات",
+      "hash": "210c7370d7ee2e90",
+      "durationMs": 1964,
+      "bytes": 16343
+    },
+    "fs/s/55163343": {
+      "text": "خَطَأ",
+      "hash": "0147dbfa91569e12",
+      "durationMs": 929,
+      "bytes": 7984
+    },
+    "fs/s/55de07ce": {
+      "text": "هذا باب",
+      "hash": "107b1cea14e78192",
+      "durationMs": 1173,
+      "bytes": 9865
+    },
+    "fs/s/55e3596f": {
+      "text": "أَبْراجُ الكُوَيْتِ تُطِلُّ عَلى",
+      "hash": "98c9011d9bde7dc6",
+      "durationMs": 2587,
+      "bytes": 21358
+    },
+    "fs/s/5640b54f": {
+      "text": "بَسْكَويت",
+      "hash": "e03dc29066f78cd2",
+      "durationMs": 1115,
+      "bytes": 9447
+    },
+    "fs/s/564bdf0b": {
+      "text": "خُبْز",
+      "hash": "c17071439bad751c",
+      "durationMs": 799,
+      "bytes": 6939
+    },
+    "fs/s/58de1c64": {
+      "text": "كَيْفَ أَشْعُرُ تُجاهَ المَسْجِدِ الكَبير؟",
+      "hash": "d901072f75569548",
+      "durationMs": 2841,
+      "bytes": 23239
+    },
+    "fs/s/5a066c7f": {
+      "text": "الجَمَل",
+      "hash": "933615c42926c636",
+      "durationMs": 1013,
+      "bytes": 8611
+    },
+    "fs/s/5a1dd864": {
+      "text": "حِذاء",
+      "hash": "ca115dbcecb7a437",
+      "durationMs": 921,
+      "bytes": 7984
+    },
+    "fs/s/5acb4ce9": {
+      "text": "بُنِيَ القَصْرُ الأَحْمَرُ بِالطّين",
+      "hash": "baf960219857e981",
+      "durationMs": 2557,
+      "bytes": 20940
+    },
+    "fs/s/5b0c2112": {
+      "text": "الجَبَل",
+      "hash": "c8cf948a27c78f30",
+      "durationMs": 1120,
+      "bytes": 9447
+    },
+    "fs/s/5c052869": {
+      "text": "بُرْجُ خَليفَةَ مِنْ مَعالِمِ الكُوَيْت",
+      "hash": "7ef5266993af44fd",
+      "durationMs": 2779,
+      "bytes": 22821
+    },
+    "fs/s/5d0d18b3": {
+      "text": "العُمْلَةُ المَعْدِنِيَّةُ اسْمُها",
+      "hash": "7d0603da10673e1e",
+      "durationMs": 2487,
+      "bytes": 20523
+    },
+    "fs/s/6423216e": {
+      "text": "أَيْنَ تَعيشُ الكائِناتُ البَحْرِيَّة؟",
+      "hash": "2ccb44b06824fc00",
+      "durationMs": 2514,
+      "bytes": 20732
+    },
+    "fs/s/66f58b96": {
+      "text": "المَرْكَزُ العِلْمِيّ",
+      "hash": "f84770fb7922ad11",
+      "durationMs": 1644,
+      "bytes": 13626
+    },
+    "fs/s/66fc3201": {
+      "text": "أَيْنَ القَصْرُ الأَحْمَر؟",
+      "hash": "5dce1c98c1387f19",
+      "durationMs": 1670,
+      "bytes": 13835
+    },
+    "fs/s/6772fa66": {
+      "text": "صَحٌّ أَمْ خَطَأ؟",
+      "hash": "cb783d44f95b780e",
+      "durationMs": 1850,
+      "bytes": 15298
+    },
+    "fs/s/687c1a02": {
+      "text": "المَسْجِدُ الكَبيرُ أَكْبَرُ مَسْجِدٍ في وَطَني",
+      "hash": "d4cdd92ba7fd7073",
+      "durationMs": 3841,
+      "bytes": 31389
+    },
+    "fs/s/69528f75": {
+      "text": "أَدَّخِرُ جُزْءًا مِنْ مَصْروفي",
+      "hash": "fa60a881293cb891",
+      "durationMs": 2237,
+      "bytes": 18433
+    },
+    "fs/s/6abfdad2": {
+      "text": "سَلَّةٌ لِلأَوْراق",
+      "hash": "3f5301a65f10f554",
+      "durationMs": 1976,
+      "bytes": 16343
+    },
+    "fs/s/6ac12b4e": {
+      "text": "القَمَر",
+      "hash": "7543471b1d698969",
+      "durationMs": 1040,
+      "bytes": 8820
+    },
+    "fs/s/6d1efe1f": {
+      "text": "أَبْراجُ الكُوَيْتِ ثَلاثَةُ أَبْراج",
+      "hash": "ec896c6739d3b1dc",
+      "durationMs": 2960,
+      "bytes": 24284
+    },
+    "fs/s/6e24cce8": {
+      "text": "الأَحْمَر",
+      "hash": "2a19e692bde3c4fc",
+      "durationMs": 1040,
+      "bytes": 8820
+    },
+    "fs/s/70677ce1": {
+      "text": "الدّينارُ الكُوَيْتِيّ",
+      "hash": "3d1f886e18d3b6a9",
+      "durationMs": 1757,
+      "bytes": 14671
+    },
+    "fs/s/708ae3f8": {
+      "text": "أَيْنَ مَعْلَمٌ مِنْ مَعالِمِ وَطَني؟",
+      "hash": "22b418da64c1f4b2",
+      "durationMs": 2724,
+      "bytes": 22403
+    },
+    "fs/s/71697738": {
+      "text": "المَسْجِدُ الكَبيرُ يَجْمَعُ المُسْلِمين",
+      "hash": "5261baf8b9cf52d7",
+      "durationMs": 3136,
+      "bytes": 25747
+    },
+    "fs/s/7181e157": {
+      "text": "كَيْفَ نُحافِظُ عَلى عُمْلَةِ وَطَني؟",
+      "hash": "5984d760fda64c71",
+      "durationMs": 2880,
+      "bytes": 23657
+    },
+    "fs/s/71b7721b": {
+      "text": "الدّينارُ الكُوَيْتِيُّ عُمْلَةُ وَطَني",
+      "hash": "57b8ec7bd72a6b50",
+      "durationMs": 3201,
+      "bytes": 26165
+    },
+    "fs/s/753b8519": {
+      "text": "أَيُّ نَشاطٍ في المَسْجِدِ الكَبير؟",
+      "hash": "d165f5dacb3a2240",
+      "durationMs": 2610,
+      "bytes": 21358
+    },
+    "fs/s/7628ef81": {
+      "text": "المَسْجِدُ الكَبيرُ في مَدينَةِ الجَهْراء",
+      "hash": "d5c72c96c29eb693",
+      "durationMs": 3280,
+      "bytes": 26792
+    },
+    "fs/s/7761bf4c": {
+      "text": "القَصْرُ الأَحْمَرُ في مَدينَةِ الجَهْراء",
+      "hash": "a8068d8b9ef6b48e",
+      "durationMs": 3040,
+      "bytes": 24911
+    },
+    "fs/s/78929913": {
+      "text": "جُدْرانُ القَصْرِ الأَحْمَرِ مِنَ الزُّجاج",
+      "hash": "4ae11333086f363c",
+      "durationMs": 3050,
+      "bytes": 24911
+    },
+    "fs/s/7b04c862": {
+      "text": "العُلَماء",
+      "hash": "29a36e2caf32f11a",
+      "durationMs": 1180,
+      "bytes": 10074
+    },
+    "fs/s/7c230799": {
+      "text": "أَجْلِسُ في مَقْعَدي",
+      "hash": "176a776e51c75aa3",
+      "durationMs": 1755,
+      "bytes": 14671
+    },
+    "fs/s/7dc8a008": {
+      "text": "أَتْرُكُ المِنْديلَ عَلى الأَرْض",
+      "hash": "a9e789fcfb8d00ab",
+      "durationMs": 1985,
+      "bytes": 16343
+    },
+    "fs/s/7e0f6296": {
+      "text": "كَعْك",
+      "hash": "5b0380d5833c3544",
+      "durationMs": 829,
+      "bytes": 7148
+    },
+    "fs/s/7e11b310": {
+      "text": "إِعادَةُ التَّدْويرِ تَخْدِمُ وَطَني",
+      "hash": "b442018db1a9362c",
+      "durationMs": 2922,
+      "bytes": 23866
+    },
+    "fs/s/81c670b5": {
+      "text": "أَصْرُخُ في المَسْجِد",
+      "hash": "a555960b2bb56bc2",
+      "durationMs": 1731,
+      "bytes": 14462
+    },
+    "fs/s/82da1463": {
+      "text": "أَيْنَ نِصْفُ الدّينار؟",
+      "hash": "412db67c5df797d9",
+      "durationMs": 1506,
+      "bytes": 12581
+    },
+    "fs/s/83152a63": {
+      "text": "أَيُّ سُلوكٍ صَحيحٌ في المَسْجِد؟",
+      "hash": "30151bf6637bc86f",
+      "durationMs": 2662,
+      "bytes": 21776
+    },
+    "fs/s/83ca6681": {
+      "text": "المُحاضَرات",
+      "hash": "7bc74b42b673d31e",
+      "durationMs": 1459,
+      "bytes": 12163
+    },
+    "fs/s/8531a461": {
+      "text": "أَلْتَزِمُ بِالنِّظامِ في الزِّيارَة",
+      "hash": "678cb2d94a28e98e",
+      "durationMs": 2432,
+      "bytes": 20105
+    },
+    "fs/s/865de1b4": {
+      "text": "أُحافِظُ عَلى نَظافَةِ المَسْجِد",
+      "hash": "c118eea618105f92",
+      "durationMs": 2572,
+      "bytes": 21149
+    },
+    "fs/s/889124e7": {
+      "text": "ما اسْمُ هذا المَعْلَم؟",
+      "hash": "2a67a5168abda674",
+      "durationMs": 1840,
+      "bytes": 15298
+    },
+    "fs/s/88d64355": {
+      "text": "نُشاهِدُ القِرْشَ في الأَكْوارْيوم",
+      "hash": "95ba5a5647bce6bb",
+      "durationMs": 2393,
+      "bytes": 19687
+    },
+    "fs/s/8df65db1": {
+      "text": "فِلْس",
+      "hash": "77ad2282aace60d1",
+      "durationMs": 856,
+      "bytes": 7357
+    },
+    "fs/s/8e201d79": {
+      "text": "أَيْنَ هذِهِ المَدافِع؟",
+      "hash": "4c5ecb43df4b023f",
+      "durationMs": 1684,
+      "bytes": 14044
+    },
+    "fs/s/90a51d45": {
+      "text": "في المَسْجِدِ الكَبير",
+      "hash": "616c863e6a9b97be",
+      "durationMs": 1822,
+      "bytes": 15089
+    },
+    "fs/s/90e09fe2": {
+      "text": "أَضْرِبُ زُجاجَ الأَكْوارْيوم",
+      "hash": "7fbb4c5445b75b1a",
+      "durationMs": 2227,
+      "bytes": 18433
+    },
+    "fs/s/915a0a4b": {
+      "text": "ما عُمْلَةُ دَوْلَةِ الكُوَيْت؟",
+      "hash": "2d74d06c3f1f00d2",
+      "durationMs": 2129,
+      "bytes": 17597
+    },
+    "fs/s/97076e61": {
+      "text": "تاريخِيّ",
+      "hash": "3425ff0fcd4e2eea",
+      "durationMs": 1200,
+      "bytes": 10074
+    },
+    "fs/s/971285d6": {
+      "text": "أَيْنَ يَقَعُ القَصْرُ الأَحْمَر؟",
+      "hash": "185360641cab0cbb",
+      "durationMs": 2202,
+      "bytes": 18224
+    },
+    "fs/s/98771480": {
+      "text": "الرِّيالُ عُمْلَةُ وَطَني الكُوَيْت",
+      "hash": "4d525beedd668864",
+      "durationMs": 2802,
+      "bytes": 23030
+    },
+    "fs/s/98d20d85": {
+      "text": "أَيُّ ميدالِيَّةٍ فيها السُّلوكُ الصَّحيح؟",
+      "hash": "3e92b450175025a3",
+      "durationMs": 3012,
+      "bytes": 24702
+    },
+    "fs/s/9a16c8f7": {
+      "text": "ماذا تَشْتَري دانَةُ بِالدّينار؟",
+      "hash": "b6ce322463f6aade",
+      "durationMs": 2394,
+      "bytes": 19687
+    },
+    "fs/s/9a38964c": {
+      "text": "رَمْيُ القُمامَةِ مِنَ البَاصْ",
+      "hash": "a85e6944a12761c4",
+      "durationMs": 2333,
+      "bytes": 19269
+    },
+    "fs/s/9a481fdd": {
+      "text": "الأَكْوارْيوم",
+      "hash": "e37921367ad5f4ed",
+      "durationMs": 1288,
+      "bytes": 10909
+    },
+    "fs/s/9a6dcb15": {
+      "text": "ماذا يَضُمُّ المَسْجِدُ الكَبير؟",
+      "hash": "a187fd9391e85be6",
+      "durationMs": 2473,
+      "bytes": 20314
+    },
+    "fs/s/9befc247": {
+      "text": "صَحّ",
+      "hash": "9c4336ed12509dd8",
+      "durationMs": 833,
+      "bytes": 7148
+    },
+    "fs/s/9eb8dcf9": {
+      "text": "احْتِرامُ النِّظام",
+      "hash": "c70953686d5cf24c",
+      "durationMs": 1718,
+      "bytes": 14253
+    },
+    "fs/s/9f35473f": {
+      "text": "في أَيِّ دَوْلَةٍ بُرْجُ خَليفَة؟",
+      "hash": "f2f45c6f9da68d63",
+      "durationMs": 2263,
+      "bytes": 18642
+    },
+    "fs/s/a0df7ffc": {
+      "text": "نُحافِظُ عَلى تُراثِ وَطَني",
+      "hash": "1b06bb3c8009bef2",
+      "durationMs": 2264,
+      "bytes": 18642
+    },
+    "fs/s/a2288d75": {
+      "text": "سِباقُ سَيّارات",
+      "hash": "d886be3f3f241576",
+      "durationMs": 1741,
+      "bytes": 14462
+    },
+    "fs/s/a23052be": {
+      "text": "أَيْنَ العُمْلَةُ المَعْدِنِيَّة؟",
+      "hash": "5d4788126c00bf56",
+      "durationMs": 2080,
+      "bytes": 17179
+    },
+    "fs/s/a237f361": {
+      "text": "نَنام",
+      "hash": "252c592c66c8bcfe",
+      "durationMs": 915,
+      "bytes": 7984
+    },
+    "fs/s/a32e0d52": {
+      "text": "أَلْمِسُ الآثارَ وَأُتْلِفُها",
+      "hash": "edcf65ebd872c7b6",
+      "durationMs": 2754,
+      "bytes": 22612
+    },
+    "fs/s/a3c55cf3": {
+      "text": "مَكْتَبَةٌ كَبيرَة",
+      "hash": "955d847fe493c0db",
+      "durationMs": 1913,
+      "bytes": 15925
+    },
+    "fs/s/a7717b4c": {
+      "text": "دينِيّ",
+      "hash": "b3ed988b83879ca1",
+      "durationMs": 907,
+      "bytes": 7775
+    },
+    "fs/s/ab8e2492": {
+      "text": "ما العُنْوانُ المُناسِبُ لِلصّورَة؟",
+      "hash": "714392f58b573cde",
+      "durationMs": 2380,
+      "bytes": 19687
+    },
+    "fs/s/abaed64e": {
+      "text": "الجَهْراء",
+      "hash": "8a5405ff38225fc2",
+      "durationMs": 1209,
+      "bytes": 10283
+    },
+    "fs/s/abbc5399": {
+      "text": "أَيْنَ الدّينارُ الواحِد؟",
+      "hash": "a11cb35dbda3d945",
+      "durationMs": 1787,
+      "bytes": 14880
+    },
+    "fs/s/adf05f43": {
+      "text": "المَرْكَزُ العِلْمِيُّ مَكان",
+      "hash": "a813e258ef48c686",
+      "durationMs": 2479,
+      "bytes": 20314
+    },
+    "fs/s/b1d5174c": {
+      "text": "مُثَلَّث",
+      "hash": "2bf0b36e60ee6da4",
+      "durationMs": 1106,
+      "bytes": 9447
+    },
+    "fs/s/b2f83eec": {
+      "text": "الحَلَوِيّات",
+      "hash": "e97b1959a8ac129e",
+      "durationMs": 1520,
+      "bytes": 12790
+    },
+    "fs/s/b329bf1f": {
+      "text": "التَّسَوُّق",
+      "hash": "2a90d77d8ab454e6",
+      "durationMs": 1275,
+      "bytes": 10700
+    },
+    "fs/s/b37ca323": {
+      "text": "أَحْفَظُ نُقودي في مِحْفَظَتي",
+      "hash": "1d99b10608c99c5d",
+      "durationMs": 2396,
+      "bytes": 19687
+    },
+    "fs/s/b8e523a0": {
+      "text": "نَلْمِسُ الآثارَ وَنَكْسِرُها",
+      "hash": "bff3d63bf46e006f",
+      "durationMs": 2747,
+      "bytes": 22612
+    },
+    "fs/s/b92685df": {
+      "text": "القَصْرُ الأَحْمَر",
+      "hash": "688c3c4166b37f01",
+      "durationMs": 1586,
+      "bytes": 13208
+    },
+    "fs/s/ba69c538": {
+      "text": "مُرَبَّع",
+      "hash": "c725bdb29a99d9cf",
+      "durationMs": 1009,
+      "bytes": 8611
+    },
+    "fs/s/bbfc881b": {
+      "text": "أَيْنَ يُصَلّي أَحْمَدُ العيد؟",
+      "hash": "b0c47afc6996e478",
+      "durationMs": 2065,
+      "bytes": 17179
+    },
+    "fs/s/bdbc6031": {
+      "text": "بِأَيِّ لَوْنٍ يُضيءُ روبوتُ أَحْمَد؟",
+      "hash": "c6a1fefba5a33f9b",
+      "durationMs": 2929,
+      "bytes": 24075
+    },
+    "fs/s/bf008ab1": {
+      "text": "أَيْنَ عُمْلَةُ وَطَني الكُوَيْت؟",
+      "hash": "bf04079127186848",
+      "durationMs": 2357,
+      "bytes": 19478
+    },
+    "fs/s/bfc3491e": {
+      "text": "قاعَةُ الاسْتِكْشاف",
+      "hash": "b232b67de0a32726",
+      "durationMs": 1799,
+      "bytes": 14880
+    },
+    "fs/s/c5382805": {
+      "text": "النَّبات",
+      "hash": "334fd4af4afce32a",
+      "durationMs": 1360,
+      "bytes": 11536
+    },
+    "fs/s/c62b25ec": {
+      "text": "أَيْنَ نُشاهِدُ العُروضَ عَلى الشّاشَة؟",
+      "hash": "74e4a33063daeafe",
+      "durationMs": 2441,
+      "bytes": 20105
+    },
+    "fs/s/c87090f6": {
+      "text": "نَلْعَب",
+      "hash": "9035951fa84bf278",
+      "durationMs": 963,
+      "bytes": 8193
+    },
+    "fs/s/d146f0b9": {
+      "text": "أَيْنَ يَقَعُ المَرْكَزُ العِلْمِيّ؟",
+      "hash": "f929b930a8079a43",
+      "durationMs": 2196,
+      "bytes": 18224
+    },
+    "fs/s/d37e78fc": {
+      "text": "الرَّمْل",
+      "hash": "96b49b3a878718cd",
+      "durationMs": 921,
+      "bytes": 7984
+    },
+    "fs/s/d38ea0d1": {
+      "text": "أَحْزَن",
+      "hash": "49608922d2a65727",
+      "durationMs": 1040,
+      "bytes": 8820
+    },
+    "fs/s/d4fba3f1": {
+      "text": "أَكْبَرُ مَسْجِدٍ في وَطَني",
+      "hash": "6d45ebd14bcb7dc6",
+      "durationMs": 2204,
+      "bytes": 18224
+    },
+    "fs/s/d4fe274f": {
+      "text": "الادِّخارُ يَنْمو مِثْل",
+      "hash": "e3768581f13e5968",
+      "durationMs": 2365,
+      "bytes": 19478
+    },
+    "fs/s/d6f50df9": {
+      "text": "أَمْشي مَعَ المُرْشِد",
+      "hash": "3f6b534503ae8fef",
+      "durationMs": 1643,
+      "bytes": 13626
+    },
+    "fs/s/d88dbc19": {
+      "text": "ادِّخارُ جُزْءٍ مِنَ المَصْروفِ سُلوكٌ جَميل",
+      "hash": "c00b5bd24e8c06e3",
+      "durationMs": 3920,
+      "bytes": 32016
+    },
+    "fs/s/db41487f": {
+      "text": "الثَّلْج",
+      "hash": "d5c6e1f8ebb67f96",
+      "durationMs": 1121,
+      "bytes": 9447
+    },
+    "fs/s/db8bc414": {
+      "text": "سينَما آيْ ماكْس",
+      "hash": "0e37c41f75eb8adb",
+      "durationMs": 1600,
+      "bytes": 13417
+    },
+    "fs/s/dc64efaf": {
+      "text": "الكِتابَةُ عَلى الجُدْران",
+      "hash": "de4a8bdb29d8af27",
+      "durationMs": 2092,
+      "bytes": 17388
+    },
+    "fs/s/de02e91d": {
+      "text": "ماذا نُشاهِدُ في الأَكْوارْيوم؟",
+      "hash": "acb8bf77a3563259",
+      "durationMs": 2103,
+      "bytes": 17388
+    },
+    "fs/s/e0419f29": {
+      "text": "القِرْش",
+      "hash": "d10b3c27e665fbbc",
+      "durationMs": 1064,
+      "bytes": 9029
+    },
+    "fs/s/e0c7e1f0": {
+      "text": "يَقَعُ القَصْرُ الأَحْمَرُ في السّالِمِيَّة",
+      "hash": "c040aea08d0da57e",
+      "durationMs": 2844,
+      "bytes": 23239
+    },
+    "fs/s/e108fe73": {
+      "text": "أَرْبَعَة",
+      "hash": "bbd7d01e55dedaca",
+      "durationMs": 797,
+      "bytes": 6939
+    },
+    "fs/s/e20dcab1": {
+      "text": "الأَسَد",
+      "hash": "0cacd8b9659162be",
+      "durationMs": 1063,
+      "bytes": 9029
+    },
+    "fs/s/e2a8538a": {
+      "text": "أَفْرَحُ وَأُحِبُّه",
+      "hash": "b413258bbb67a53f",
+      "durationMs": 1982,
+      "bytes": 16343
+    },
+    "fs/s/e3d18625": {
+      "text": "نَتَجَنَّبُ لَمْسَ الآثارِ في الأَماكِنِ التّاريخِيَّة",
+      "hash": "3e8fa07d5eb64849",
+      "durationMs": 3717,
+      "bytes": 30345
+    },
+    "fs/s/e409032c": {
+      "text": "واحِد",
+      "hash": "1c27efada3500246",
+      "durationMs": 975,
+      "bytes": 8402
+    },
+    "fs/s/e40dcc70": {
+      "text": "كُرَة",
+      "hash": "cc94c530dd19b1af",
+      "durationMs": 880,
+      "bytes": 7566
+    },
+    "fs/s/e5d3f43f": {
+      "text": "أَتَسَلَّقُ الجُدْرانَ القَديمَة",
+      "hash": "ec361b34bfa2d663",
+      "durationMs": 2262,
+      "bytes": 18642
+    },
+    "fs/s/e6090652": {
+      "text": "ثَلاثَة",
+      "hash": "a1d5fcaa63e59e5b",
+      "durationMs": 960,
+      "bytes": 8193
+    },
+    "fs/s/e68b1523": {
+      "text": "أُحافِظُ عَلى الهُدوء",
+      "hash": "dcdbb7e7ba664825",
+      "durationMs": 2049,
+      "bytes": 16970
+    },
+    "fs/s/e6f74ede": {
+      "text": "أَتَجَنَّبُ لَمْسَ الآثار",
+      "hash": "94891a66f818704c",
+      "durationMs": 2143,
+      "bytes": 17806
+    },
+    "fs/s/e70907e5": {
+      "text": "اثْنان",
+      "hash": "ecd40e8536d7d262",
+      "durationMs": 952,
+      "bytes": 8193
+    },
+    "fs/s/eee1e2c3": {
+      "text": "في مَدينَةِ الكُوَيْت",
+      "hash": "be0994930bbc0e4e",
+      "durationMs": 1724,
+      "bytes": 14253
+    },
+    "fs/s/ef38f61b": {
+      "text": "أَرْمي المِنْديلَ في السَّلَّة",
+      "hash": "173bcb35c838062d",
+      "durationMs": 1878,
+      "bytes": 15507
+    },
+    "fs/s/ef7a6830": {
+      "text": "الأَزْرَق",
+      "hash": "c93808630ae75b19",
+      "durationMs": 1096,
+      "bytes": 9238
+    },
+    "fs/s/efd8c6c5": {
+      "text": "أَرْكُضُ وَأَلْعَبُ في المَسْجِد",
+      "hash": "0c7a11a231a51a52",
+      "durationMs": 2327,
+      "bytes": 19269
+    },
+    "fs/s/f14d369b": {
+      "text": "المَرْكَزُ العِلْمِيُّ في مِنْطَقَةِ السّالِمِيَّة",
+      "hash": "29f0ffe731e62ca0",
+      "durationMs": 3148,
+      "bytes": 25747
+    },
+    "fs/s/f1cf8801": {
+      "text": "الطّينُ الأَحْمَرُ يُغَطّي جُدْرانَ القَصْر",
+      "hash": "eb304b948be0542c",
+      "durationMs": 3322,
+      "bytes": 27210
+    },
+    "fs/s/f2cbf374": {
+      "text": "في مَدينَةِ الجَهْراء",
+      "hash": "7d3b4f566d8e995f",
+      "durationMs": 1755,
+      "bytes": 14671
+    },
+    "fs/s/f396204b": {
+      "text": "العُمْلَةُ الوَرَقِيَّةُ اسْمُها",
+      "hash": "69ae15088d5fde6e",
+      "durationMs": 2397,
+      "bytes": 19687
+    },
+    "fs/s/f3cca1c2": {
+      "text": "الحَجَر",
+      "hash": "a9ba5d8ae26d5dda",
+      "durationMs": 1015,
+      "bytes": 8611
+    },
+    "fs/s/f541133a": {
+      "text": "كَيْفَ نَزورُ الأَماكِنَ التّاريخِيَّة؟",
+      "hash": "12a2357fd08d78e6",
+      "durationMs": 2655,
+      "bytes": 21776
+    },
+    "fs/s/f899121e": {
+      "text": "القَصْرُ الأَحْمَرُ في مِنْطَقَةِ السّالِمِيَّة",
+      "hash": "571c93fdf9388ac9",
+      "durationMs": 3070,
+      "bytes": 25120
+    },
+    "fs/s/fbdcdbe1": {
+      "text": "أَيْنَ تَقَعُ أَبْراجُ الكُوَيْت؟",
+      "hash": "50c7b1bfb0ecf804",
+      "durationMs": 2284,
+      "bytes": 18851
+    },
+    "fs/s/fd1e4e65": {
+      "text": "الكُوَيْت",
+      "hash": "2eed646554d88d95",
+      "durationMs": 1049,
+      "bytes": 9029
+    },
+    "fs/s/fe405691": {
+      "text": "بِماذا نَشْتَري الخُبْز؟",
+      "hash": "17f0f7238b5eea69",
+      "durationMs": 1766,
+      "bytes": 14671
+    },
+    "fs/s/ff1598f4": {
+      "text": "المَسْجِدُ الحَرام",
+      "hash": "612a4fd92ae328e2",
+      "durationMs": 1730,
+      "bytes": 14462
+    },
+    "fs/s/ffa65f5e": {
+      "text": "القَصْرُ الأَحْمَرُ مَعْلَم",
+      "hash": "f6b811e487ffd65d",
+      "durationMs": 2077,
+      "bytes": 17179
     }
   }
 }

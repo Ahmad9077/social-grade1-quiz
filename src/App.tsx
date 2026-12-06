@@ -3,8 +3,8 @@ import { wakeAudio } from './audio/context'
 import { Narrator } from './audio/player'
 import { NarratorContext } from './audio/NarratorContext'
 import { setSfxEnabled } from './audio/sfx'
-import { lines, type Moment, type TopicId } from './data/catalog'
-import { APP_ROOT, EDITION_ID } from './edition'
+import { lines, narrate, type Moment, type Question, type TopicId } from './data/catalog'
+import { APP_ROOT, EDITION, EDITION_ID } from './edition'
 import { loadProgress, recordRound, saveProgress, type SavedProgress } from './domain/progress'
 import { buildPractice, buildTest, starsFor } from './domain/round'
 import type { BootstrapContext } from './hub/bootstrap'
@@ -26,6 +26,11 @@ const MUTE_KEY = 'social-grade1:muted'
 function sayOne(moment: Moment): string {
   const all = lines(moment, EDITION_ID)
   return all[Math.floor(Math.random() * all.length)]!.clip
+}
+
+/** In a narrated edition every question is read aloud with its written answers. */
+function voiced(questions: Question[]): Question[] {
+  return EDITION.narrated ? questions.map(narrate) : questions
 }
 
 function readMuted(): boolean {
@@ -82,7 +87,7 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
       roundId.current += 1
       setScreen({
         name: 'quiz',
-        round: { id: roundId.current, kind: 'practice', tone: topic, questions: buildPractice(topic, context.preferredKeys, progress.recent) },
+        round: { id: roundId.current, kind: 'practice', tone: topic, questions: voiced(buildPractice(topic, context.preferredKeys, progress.recent)) },
       })
     },
     [context.preferredKeys, progress.recent],
@@ -92,7 +97,7 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
     roundId.current += 1
     setScreen({
       name: 'quiz',
-      round: { id: roundId.current, kind: 'test', tone: 'test', questions: buildTest(context.preferredKeys, progress.recent), intro: sayOne('test-intro') },
+      round: { id: roundId.current, kind: 'test', tone: 'test', questions: voiced(buildTest(context.preferredKeys, progress.recent)), intro: sayOne('test-intro') },
     })
   }, [context.preferredKeys, progress.recent])
 

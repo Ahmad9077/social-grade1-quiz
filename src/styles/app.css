@@ -2358,12 +2358,6 @@ p {
   fill: var(--ink);
 }
 
-.flag-script {
-  font-family: 'Geeza Pro', 'Noto Naskh Arabic', 'Noto Sans Arabic', serif;
-  font-size: 8.6px;
-  font-weight: 700;
-}
-
 /* A child holding a flag: the pole in the hand, the flag flying away from it. */
 .art-kid {
   display: inline-flex;

@@ -1,6 +1,7 @@
-"""Record the lines of سعود's edition with ElevenLabs into public/audio/ar/ui/saud: Maryam Essa,
-Kuwaiti dialect, without diacritics. The shared phrases (ar/ui/*.mp3) are the math quiz's
-recordings: this script never records them again.
+"""Record this site's own clips with ElevenLabs into public/audio: the lines of سعود's edition
+(ar/ui/saud: Maryam Essa, Kuwaiti dialect, without diacritics) and every question with its written
+answers (fs/s: Layla, Modern Standard Arabic, with diacritics). The shared phrases (ar/ui/*.mp3)
+are the math quiz's recordings: this script never records them again.
 
 Usage (from the project root):
   python3 scripts/generate-audio.py [--only id1,id2] [--force] [--dry-run]
@@ -21,15 +22,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'audio')
 RAW = os.path.join(ROOT, '.audio-raw')
 MANIFEST = os.path.join(OUT, 'manifest.json')
-# Kuwaiti: the voice the user approved for «بصمة وأثر».
+# Kuwaiti: the voice the user approved for «بصمة وأثر». Standard Arabic: Layla, who reads the
+# sentences and written choices of the other Grade 1 quizzes.
 VOICES = {
     'ar': {'id': 'w0uhBAmNIG5kUDeaFEsA', 'name': 'Maryam Essa - Kuwaiti Calm & Warm', 'language': 'ar'},
+    'fs': {'id': 'g3YpdjT1OTh9cunaumJs', 'name': 'Layla - Modern Arabic', 'language': 'ar'},
 }
 MODEL = 'eleven_v4'
 SETTINGS = {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.2}
-SPEED = {'ar/ui/': 0.96}
-# Only this edition's lines are recorded here.
-OWN_PREFIX = 'ar/ui/saud/'
+# The questions are read a little slower, so a first grader can follow every word.
+SPEED = {'ar/ui/': 0.96, 'fs/s/': 0.86}
+# Only these are recorded here.
+OWN_PREFIXES = ('ar/ui/saud/', 'fs/s/')
 SAFETY_MARGIN = 400
 CREDITS_PER_CHAR = 0.3
 
@@ -92,7 +96,7 @@ def main():
     cues = json.loads(subprocess.run(
         ['node', 'scripts/list-audio-cues.ts', '--json'], cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout)
-    cues = [cue for cue in cues if cue['id'].startswith(OWN_PREFIX)]
+    cues = [cue for cue in cues if cue['id'].startswith(OWN_PREFIXES)]
     only = None
     if '--only' in sys.argv:
         only = set(sys.argv[sys.argv.index('--only') + 1].split(','))

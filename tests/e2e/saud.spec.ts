@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { QUESTIONS, readClip } from '../../src/data/catalog'
 import { answer, noHorizontalScroll, start } from './helpers'
 
 // سعود's edition: the same site on its own page, as a Hub quiz of its own, speaking to a boy.
@@ -50,6 +51,45 @@ test('the main page still plays the shared lines', async ({ page }) => {
   await answer(page, true)
   await expect.poll(() => audio.some((path) => path.startsWith('/audio/ar/ui/cheer-'))).toBe(true)
   expect(audio.some((path) => path.includes('/saud/'))).toBe(false)
+})
+
+test('his page reads every question aloud with its written answers', async ({ page }) => {
+  const audio: string[] = []
+  page.on('request', (req) => {
+    const { pathname } = new URL(req.url())
+    if (pathname.endsWith('.mp3')) audio.push(pathname)
+  })
+  await start(page, '/saud/')
+  await page.locator('.topic-card[data-topic="money"]').click()
+  const section = page.locator('section.question')
+  await expect(section).toHaveCount(1)
+  const key = await section.getAttribute('data-question-key')
+  const question = QUESTIONS.find((q) => q.key === key)!
+  // Layla's reading of the question is fetched, and the child can hear it again.
+  await expect.poll(() => audio.includes(`/audio/${readClip(question.prompt)}.mp3`)).toBe(true)
+  await expect(page.locator('.speaker-button')).toBeVisible()
+  expect(audio.filter((path) => path.startsWith('/audio/fs/s/')).length).toBeGreaterThan(1)
+  // Every clip asked for is on the site.
+  const missing: string[] = []
+  for (const path of new Set(audio)) {
+    const response = await page.request.get(path)
+    if (!response.ok() || !(response.headers()['content-type'] ?? '').includes('audio')) missing.push(path)
+  }
+  expect(missing).toEqual([])
+})
+
+test('the main page does not read the questions', async ({ page }) => {
+  const audio: string[] = []
+  page.on('request', (req) => {
+    const { pathname } = new URL(req.url())
+    if (pathname.endsWith('.mp3')) audio.push(pathname)
+  })
+  await start(page)
+  await page.locator('.topic-card[data-topic="money"]').click()
+  await answer(page, true)
+  await expect.poll(() => audio.some((path) => path.startsWith('/audio/ar/ui/cheer-'))).toBe(true)
+  expect(audio.some((path) => path.startsWith('/audio/fs/'))).toBe(false)
+  await expect(page.locator('.speaker-button')).toHaveCount(0)
 })
 
 test('production build asks the Hub guard for سعود’s own quiz', async ({ page }) => {

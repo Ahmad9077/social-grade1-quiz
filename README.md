@@ -17,9 +17,13 @@ no matching boards (the user's rule unless the school's card asks for them). Moc
 lesson. 94 questions; many draw new answers every round, so attempts keep changing. The pictures of the notes, the coin,
 the landmarks and the centre's halls are the book's own photos (`public/photos/`, cropped from its pages).
 
-Audio: nothing new was recorded (the user asked not to spend ElevenLabs credits on this quiz). Questions are read on
-screen; the cheers, kind words, test intro and results are Maryam's clips copied from the math quiz with the same text
-and hash.
+Audio: in the main edition nothing new was recorded (the user asked not to spend ElevenLabs credits on this quiz).
+Questions are read on screen; the cheers, kind words, test intro and results are Maryam's clips copied from the math
+quiz with the same text and hash. سعود's edition reads every question aloud (below).
+
+The flag of Saudi Arabia is the real flag's artwork (`src/art/saudiFlag.ts`: the outlines of the flag-icons set, MIT,
+the same file the world flags quiz shows, on its full 3:2 cloth), not typed words: the user asked for the real one on
+6 December 2026. Both editions show it.
 
 ## سعود's edition (`saud/`)
 A second copy of the site for the Hub group of سعود, built from the same bundle: its page
@@ -31,7 +35,15 @@ Wednesday 9 December 2026) lists the same lessons, so the questions and the mock
   twelve cheers, six kind words), recorded for this edition into `public/audio/ar/ui/saud/` by
   `python3 scripts/generate-audio.py`, which records nothing else. Check new takes with
   `python3 scripts/check-audio.py <ids>` and `python3 scripts/check-breaths.py public/audio ar/ui/saud`.
-- The main edition is unchanged: same quiz id, keys, and the shared phrases (the math quiz's recordings).
+- Every question is read aloud there with its written answers (the user's request, 6 December 2026): `narrated: true`
+  on the edition makes `narrate()` give each question Layla's clips (Modern Standard Arabic, with vowels, a little
+  slow): the question, the sentence or behaviour it asks about, then each written answer while its tile lights up.
+  Pictures (photos, flags, plain drawings) are not read. The texts with their vowels are in `src/data/voiced.ts`
+  (one entry for every written text, checked by the unit tests); the clips are `public/audio/fs/s/<hash of the
+  text>.mp3`, recorded by the same script. Whisper mishears some single words on their own: check a short clip after
+  a carrier sentence before recording it again.
+- The main edition is unchanged: same quiz id, keys, and the shared phrases (the math quiz's recordings); its
+  questions are not read aloud (`narrated: false`).
 - Its Hub seed is `integration/seed-social-grade1-saud.sql`; it creates no assignments and joins no group.
 - A preview page of it alone: `npm run build:preview && node scripts/make-artifact-page.mjs saud`.
 

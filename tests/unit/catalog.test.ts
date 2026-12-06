@@ -13,14 +13,20 @@ import {
   UI_CLIPS,
   audioCues,
   clip,
+  dressQuestion,
+  laylaCues,
   lines,
+  narrate,
+  readClip,
   roundClips,
   saudCues,
   sharedCues,
+  wordsOf,
   type Moment,
   type DeedId,
   type Question,
 } from '../../src/data/catalog'
+import { VOICED } from '../../src/data/voiced'
 import { PRACTICE_SIZE, TEST_PLAN } from '../../src/domain/round'
 
 const DIACRITICS = /[ً-ْٰ]/
@@ -30,7 +36,7 @@ const right = (q: Question) => q.options.find((o) => o.id === q.answer)!
 describe('question bank', () => {
   it('uses the permanent quiz id', () => {
     expect(QUIZ_ID).toBe('social-grade1')
-    expect(EDITIONS.main).toEqual({ id: 'main', quizId: 'social-grade1', title: 'الاجتماعيات - الأول الابتدائي', path: '' })
+    expect(EDITIONS.main).toEqual({ id: 'main', quizId: 'social-grade1', title: 'الاجتماعيات - الأول الابتدائي', path: '', narrated: false })
   })
 
   it('keeps every published question key', () => {
@@ -222,10 +228,15 @@ describe('narration', () => {
     clips: Record<string, { text: string; hash: string }>
   }
 
-  it('uses Maryam, the Kuwaiti voice, without diacritics', () => {
-    expect(Object.keys(manifest.voices)).toEqual(['ar'])
+  it('uses Maryam, the Kuwaiti voice, without diacritics, and Layla for the written words', () => {
+    expect(Object.keys(manifest.voices)).toEqual(['ar', 'fs'])
     expect(manifest.voices.ar!.name).toBe('Maryam Essa - Kuwaiti Calm & Warm')
-    for (const cue of audioCues()) expect(cue.text, cue.id).not.toMatch(DIACRITICS)
+    expect(manifest.voices.fs!.name).toBe('Layla - Modern Arabic')
+    for (const cue of [...sharedCues(), ...saudCues()]) {
+      expect(cue.voice, cue.id).toBe('ar')
+      expect(cue.text, cue.id).not.toMatch(DIACRITICS)
+    }
+    for (const cue of laylaCues()) expect(cue.voice, cue.id).toBe('fs')
   })
 
   it('has a recorded clip for every cue, and no unused clips', () => {
@@ -243,8 +254,10 @@ describe('narration', () => {
     expect(sharedCues()).toHaveLength(21)
     expect(sharedCues().map((cue) => cue.text)).toEqual(Object.values(UI_CLIPS))
     // The generator records سعود's lines only: the shared phrases stay the math quiz's recordings.
-    expect(fs.readFileSync('scripts/generate-audio.py', 'utf8')).toContain("cues = [cue for cue in cues if cue['id'].startswith(OWN_PREFIX)]")
-    expect(audioCues()).toHaveLength(21 + saudCues().length)
+    const generator = fs.readFileSync('scripts/generate-audio.py', 'utf8')
+    expect(generator).toContain("OWN_PREFIXES = ('ar/ui/saud/', 'fs/s/')")
+    expect(generator).toContain("cues = [cue for cue in cues if cue['id'].startswith(OWN_PREFIXES)]")
+    expect(audioCues()).toHaveLength(21 + saudCues().length + laylaCues().length)
   })
 
   it('has a recording for every clip a round can play', () => {
@@ -264,7 +277,7 @@ describe('سعود’s edition', () => {
   const own = moments.flatMap((moment) => SAUD_LINES[moment])
 
   it('is a Hub quiz of its own, on its own page, with the same lessons and questions', () => {
-    expect(EDITIONS.saud).toEqual({ id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/' })
+    expect(EDITIONS.saud).toEqual({ id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/', narrated: true })
     expect(fs.readFileSync('saud/index.html', 'utf8')).toContain('<div id="root" data-edition="saud" data-app-root="../"></div>')
     expect(fs.readFileSync('index.html', 'utf8')).toContain('<div id="root"></div>')
     const seed = fs.readFileSync('integration/seed-social-grade1-saud.sql', 'utf8')
@@ -315,5 +328,92 @@ describe('سعود’s edition', () => {
     expect(lines('test-intro')).toEqual([{ text: UI_CLIPS['test-intro'], clip: 'ar/ui/test-intro' }])
     expect(roundClips(QUESTIONS).some((id) => id.includes('saud'))).toBe(false)
     expect(roundClips(QUESTIONS)).toEqual(expect.arrayContaining(['ar/ui/cheer-1', 'ar/ui/retry-5', 'ar/ui/done-great', 'ar/ui/done-good', 'ar/ui/review', 'ar/ui/match-wrong']))
+  })
+})
+
+describe('reading the questions aloud', () => {
+  // The same words: vowels and punctuation aside.
+  const strip = (text: string) => text.replace(/[ً-ْٰ:،.؟!]/g, '').trim()
+  const tiles = (q: Question) => [...q.options, ...(q.draw ? [...q.draw.right, ...q.draw.wrong] : [])]
+  const written = new Set<string>()
+  for (const q of QUESTIONS) {
+    written.add(q.prompt)
+    for (const art of [q.subject ?? '', ...tiles(q).map((option) => option.art)]) {
+      const words = wordsOf(art)
+      if (words) written.add(words)
+    }
+  }
+
+  it('is on for سعود’s edition only', () => {
+    expect(EDITIONS.saud.narrated).toBe(true)
+    expect(EDITIONS.main.narrated).toBe(false)
+  })
+
+  it('has a reading for every question and every written answer, the same words with their vowels', () => {
+    expect(Object.keys(VOICED).sort()).toEqual([...written].sort())
+    const numbers: Record<string, string> = { '١': 'واحد', '٢': 'اثنان', '٣': 'ثلاثة', '٤': 'أربعة' }
+    for (const [words, reading] of Object.entries(VOICED)) {
+      // A balloon's number is read as its name.
+      expect(strip(reading), words).toBe(numbers[words] ?? strip(words))
+      // A sigh is never written into a line.
+      expect(reading, words).not.toMatch(/…|\.\./)
+    }
+    // Sentences are vowelled, so Layla reads them in Standard Arabic; a line as plain as «هذا باب» needs none.
+    const plain = QUESTIONS.filter((q) => !DIACRITICS.test(VOICED[q.prompt]!)).map((q) => q.prompt)
+    expect(plain).toEqual(['هذا باب:'])
+    expect(laylaCues().map((cue) => cue.id).sort()).toEqual([...written].map(readClip).sort())
+    expect(new Set(laylaCues().map((cue) => cue.id)).size).toBe(written.size)
+  })
+
+  it('reads the words on a tile and stays silent for a picture', () => {
+    expect(wordsOf('txt:الدينار')).toBe('الدينار')
+    expect(wordsOf('tf:yes')).toBe('صح')
+    expect(wordsOf('tf:no')).toBe('خطأ')
+    expect(wordsOf('balloon:3')).toBe('٣')
+    for (const picture of ['flag:sa', 'flag:kw', 'snap:khalifa']) expect(wordsOf(picture), picture).toBeNull()
+    const deed = Object.keys(DEEDS)[0] as DeedId
+    expect(wordsOf(`deed:${deed}`)).toBe(DEEDS[deed].name)
+  })
+
+  it('reads the question, what it asks about, then each written answer', () => {
+    const recorded = new Set(Object.keys((JSON.parse(fs.readFileSync('public/audio/manifest.json', 'utf8')) as { clips: Record<string, unknown> }).clips))
+    for (const q of QUESTIONS) {
+      const spoken = narrate(dressQuestion(q, () => 0.4))
+      expect(spoken.ask.length, q.key).toBeGreaterThanOrEqual(1)
+      expect(spoken.ask, q.key).toContain(readClip(q.prompt))
+      const about = q.subject ? wordsOf(q.subject) : null
+      expect(spoken.ask, q.key).toHaveLength(about ? 2 : 1)
+      // A line to complete comes after the line before it.
+      if (about) expect(spoken.ask.indexOf(readClip(q.prompt)), q.key).toBe(q.prompt.startsWith('أكمل') ? 1 : 0)
+      for (const option of spoken.options) {
+        const words = wordsOf(option.art)
+        expect(option.clip, `${q.key} ${option.id}`).toBe(words ? readClip(words) : undefined)
+      }
+      for (const id of roundClips([spoken], 'saud')) expect(recorded.has(id), `${q.key} ${id}`).toBe(true)
+      // Nothing else of the question changes: the same key, answer and tiles.
+      expect({ ...spoken, ask: [], options: spoken.options.map((option) => ({ ...option, clip: undefined })) }).toEqual({
+        ...dressQuestion(q, () => 0.4),
+        ask: [],
+        options: dressQuestion(q, () => 0.4).options.map((option) => ({ ...option, clip: undefined })),
+      })
+    }
+  })
+
+  it('reads a flag question’s prompt only: the flags are pictures', () => {
+    const spoken = narrate(byKey('towers:kingdom-country'))
+    expect(spoken.ask).toEqual([readClip('في أي دولة برج المملكة؟')])
+    expect(spoken.options.every((option) => option.clip === undefined)).toBe(true)
+  })
+})
+
+describe('the flag of Saudi Arabia', () => {
+  it('is the real flag’s artwork on its 3:2 cloth, not typed words', () => {
+    const art = fs.readFileSync('src/art/Art.tsx', 'utf8')
+    expect(art).toContain('viewBox={SAUDI_FLAG_BOX}')
+    expect(art).not.toContain('flag-script')
+    expect(art).not.toContain('لا إله إلا الله')
+    const flag = fs.readFileSync('src/art/saudiFlag.ts', 'utf8')
+    expect(flag).toContain("SAUDI_FLAG_BOX = '-128 0 768 512'")
+    expect(flag.match(/\{ fill: '#(fff|165d31)', d: '[Mm]/g)).toHaveLength(15)
   })
 })
