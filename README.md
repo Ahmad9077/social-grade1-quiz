@@ -21,6 +21,20 @@ Audio: nothing new was recorded (the user asked not to spend ElevenLabs credits 
 screen; the cheers, kind words, test intro and results are Maryam's clips copied from the math quiz with the same text
 and hash.
 
+## سعود's edition (`saud/`)
+A second copy of the site for the Hub group of سعود, built from the same bundle: its page
+`saud/index.html` marks the root with `data-edition="saud"`, and `EDITIONS` in `src/data/catalog.ts` gives it a Hub
+quiz of its own (`social-grade1-saud`: its own results, stars and assignments). His school's card (second test,
+Wednesday 9 December 2026) lists the same lessons, so the questions and the mock test are the same.
+
+- Maryam speaks to a boy there, with his name now and then: `SAUD_LINES` (greeting, test opening, round endings,
+  twelve cheers, six kind words), recorded for this edition into `public/audio/ar/ui/saud/` by
+  `python3 scripts/generate-audio.py`, which records nothing else. Check new takes with
+  `python3 scripts/check-audio.py <ids>` and `python3 scripts/check-breaths.py public/audio ar/ui/saud`.
+- The main edition is unchanged: same quiz id, keys, and the shared phrases (the math quiz's recordings).
+- Its Hub seed is `integration/seed-social-grade1-saud.sql`; it creates no assignments and joins no group.
+- A preview page of it alone: `npm run build:preview && node scripts/make-artifact-page.mjs saud`.
+
 ## Status
 Published 30 November 2026 at https://haya-nt3lm.com/social-grade1-quiz/ (Hub migration 034); it replaced the first test (the Amir, my home, the flag). Not assigned to any account by Claude.
 

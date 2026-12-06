@@ -3,14 +3,21 @@ import { describe, expect, it } from 'vitest'
 import {
   CHEERS,
   DEEDS,
+  EDITIONS,
   QUESTIONS,
   QUIZ_ID,
   RETRIES,
+  SAUD_LINES,
   SNAPS,
   TOPICS,
+  UI_CLIPS,
   audioCues,
   clip,
+  lines,
   roundClips,
+  saudCues,
+  sharedCues,
+  type Moment,
   type DeedId,
   type Question,
 } from '../../src/data/catalog'
@@ -23,6 +30,7 @@ const right = (q: Question) => q.options.find((o) => o.id === q.answer)!
 describe('question bank', () => {
   it('uses the permanent quiz id', () => {
     expect(QUIZ_ID).toBe('social-grade1')
+    expect(EDITIONS.main).toEqual({ id: 'main', quizId: 'social-grade1', title: 'الاجتماعيات - الأول الابتدائي', path: '' })
   })
 
   it('keeps every published question key', () => {
@@ -201,7 +209,8 @@ describe('screen text', () => {
   it('speaks to every child the same way (no girl- or boy-only words)', () => {
     const words = ['أحسنتي', 'شطورة', 'بطلة', 'عليج', 'إنتي', 'أنتي', 'اختاري', 'شطور', 'بطل', 'عليك', 'اختار', 'اسمع', 'حاول', 'تبي', 'اختر', 'عد', 'عدي', 'حوط', 'حوطي', 'اكتب', 'اكتبي']
     const gendered = new RegExp(`(?<![\\u0600-\\u06FF])(${words.join('|')})(?![\\u0600-\\u06FF])`)
-    for (const cue of audioCues()) expect(cue.text, cue.id).not.toMatch(gendered)
+    // The shared phrases; the lines made for one child are in سعود's edition.
+    for (const cue of sharedCues()) expect(cue.text, cue.id).not.toMatch(gendered)
     for (const q of QUESTIONS) expect(q.prompt, q.key).not.toMatch(gendered)
     for (const cheer of CHEERS) expect(cheer.text).not.toMatch(gendered)
   })
@@ -229,10 +238,13 @@ describe('narration', () => {
     expect(Object.keys(manifest.clips).sort()).toEqual(cues.map((cue) => cue.id).sort())
   })
 
-  it('records nothing new: no spoken question, only the shared phrases', () => {
+  it('records nothing new for the main edition: no spoken question, only the shared phrases', () => {
     for (const q of QUESTIONS) expect(q.ask, q.key).toEqual([])
-    expect(audioCues()).toHaveLength(21)
-    expect(fs.existsSync('scripts/generate-audio.py')).toBe(false)
+    expect(sharedCues()).toHaveLength(21)
+    expect(sharedCues().map((cue) => cue.text)).toEqual(Object.values(UI_CLIPS))
+    // The generator records سعود's lines only: the shared phrases stay the math quiz's recordings.
+    expect(fs.readFileSync('scripts/generate-audio.py', 'utf8')).toContain("cues = [cue for cue in cues if cue['id'].startswith(OWN_PREFIX)]")
+    expect(audioCues()).toHaveLength(21 + saudCues().length)
   })
 
   it('has a recording for every clip a round can play', () => {
@@ -244,5 +256,64 @@ describe('narration', () => {
   it('has many cheers and kind words', () => {
     expect(CHEERS.length).toBeGreaterThanOrEqual(10)
     expect(RETRIES.length).toBeGreaterThanOrEqual(5)
+  })
+})
+
+describe('سعود’s edition', () => {
+  const moments = Object.keys(SAUD_LINES) as Moment[]
+  const own = moments.flatMap((moment) => SAUD_LINES[moment])
+
+  it('is a Hub quiz of its own, on its own page, with the same lessons and questions', () => {
+    expect(EDITIONS.saud).toEqual({ id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/' })
+    expect(fs.readFileSync('saud/index.html', 'utf8')).toContain('<div id="root" data-edition="saud" data-app-root="../"></div>')
+    expect(fs.readFileSync('index.html', 'utf8')).toContain('<div id="root"></div>')
+    const seed = fs.readFileSync('integration/seed-social-grade1-saud.sql', 'utf8')
+    const inserted = seed.split('insert into public.question_difficulty_profiles')[1]!.match(/'[a-z]+:[a-z0-9-]+'/g) ?? []
+    expect(inserted.map((key) => key.slice(1, -1))).toEqual(QUESTIONS.map((q) => q.key))
+    expect(seed).toContain("'social-grade1-saud',\n  'الاجتماعيات - سعود',\n  'https://ahmad9077.github.io/social-grade1-quiz/saud/'")
+    expect(seed).not.toContain("('social-grade1',")
+    expect(seed).not.toMatch(/insert into public\.(quiz_assignments|quiz_group)/)
+  })
+
+  it('speaks to a boy, with his name now and then, in lines of its own', () => {
+    for (const moment of moments) expect(SAUD_LINES[moment].length, moment).toBeGreaterThanOrEqual(2)
+    expect(SAUD_LINES.cheer.length).toBeGreaterThanOrEqual(12)
+    expect(SAUD_LINES.retry.length).toBeGreaterThanOrEqual(6)
+    for (const line of own) {
+      expect(line, line).not.toMatch(DIACRITICS)
+      // No sigh, no girl's forms, Kuwaiti words.
+      expect(line, line).not.toMatch(/…|\.\.|أوه|آه|همم/)
+      expect(line, line).not.toMatch(/عليج|شاطرة|بطلة|حبيبتي|اختاري|تبين|إنتي|نحوط|ذبيت|فديت|سيكل|الجاية/)
+    }
+    expect(new Set(own).size).toBe(own.length)
+    // None of the shared phrases, and his name in a few lines only.
+    const shared = new Set<string>(Object.values(UI_CLIPS))
+    for (const line of own) expect(shared.has(line), line).toBe(false)
+    const named = own.filter((line) => line.includes('سعود')).length
+    expect(named).toBeGreaterThan(0)
+    expect(SAUD_LINES.cheer.filter((line) => line.includes('سعود')).length / SAUD_LINES.cheer.length).toBeLessThan(0.25)
+  })
+
+  it('plays its own clips, and shows a kind word’s first part after a wrong choice', () => {
+    for (const moment of moments) {
+      const said = lines(moment, 'saud')
+      expect(said.map((line) => line.clip), moment).toEqual(SAUD_LINES[moment].map((_, n) => `ar/ui/saud/${moment}-${n + 1}`))
+    }
+    expect(lines('retry', 'saud')[0]!.text).toBe('ولا يهمك يا بطل')
+    expect(lines('cheer', 'saud')[0]!.text).toBe('صح عليك يا سعود!')
+    const recorded = new Set(audioCues().map((cue) => cue.id))
+    for (const id of roundClips(QUESTIONS, 'saud')) expect(recorded.has(id), id).toBe(true)
+    expect(roundClips(QUESTIONS, 'saud')).toEqual(expect.arrayContaining(['ar/ui/saud/cheer-12', 'ar/ui/saud/retry-6', 'ar/ui/saud/done-great-2', 'ar/ui/saud/done-good-1']))
+    // None of the shared cheers or kind words, which belong to the main edition.
+    expect(roundClips(QUESTIONS, 'saud').some((id) => /^ar\/ui\/(cheer|retry|done)-/.test(id))).toBe(false)
+  })
+
+  it('leaves the main edition’s lines as they were', () => {
+    expect(lines('cheer')).toBe(CHEERS)
+    expect(lines('retry')).toBe(RETRIES)
+    expect(lines('welcome')).toEqual([{ text: UI_CLIPS.welcome, clip: 'ar/ui/welcome' }])
+    expect(lines('test-intro')).toEqual([{ text: UI_CLIPS['test-intro'], clip: 'ar/ui/test-intro' }])
+    expect(roundClips(QUESTIONS).some((id) => id.includes('saud'))).toBe(false)
+    expect(roundClips(QUESTIONS)).toEqual(expect.arrayContaining(['ar/ui/cheer-1', 'ar/ui/retry-5', 'ar/ui/done-great', 'ar/ui/done-good', 'ar/ui/review', 'ar/ui/match-wrong']))
   })
 })

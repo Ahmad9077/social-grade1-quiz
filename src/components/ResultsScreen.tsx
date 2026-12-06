@@ -3,7 +3,8 @@ import { Art } from '../art/Art'
 import { burst } from '../art/confetti'
 import { useNarrator } from '../audio/NarratorContext'
 import { sfx } from '../audio/sfx'
-import { clip } from '../data/catalog'
+import { lines } from '../data/catalog'
+import { EDITION_ID } from '../edition'
 import { TONES, toneStyle } from '../data/tones'
 import { arabicNumber } from '../domain/format'
 import { starsFor } from '../domain/round'
@@ -32,7 +33,8 @@ export function ResultsScreen({ round, attempts, onAgain, onHome }: ResultsProps
     const timers = [1, 2, 3].filter((n) => n <= stars).map((n) => window.setTimeout(() => sfx.star(), 350 + n * 260))
     timers.push(
       window.setTimeout(() => {
-        void narrator.play([{ clip: clip.ui(stars === 3 ? 'done-great' : 'done-good') }])
+        const said = lines(stars === 3 ? 'done-great' : 'done-good', EDITION_ID)
+        void narrator.play([{ clip: said[Math.floor(Math.random() * said.length)]!.clip }])
         if (stars >= 2) burst(TONES[round.tone].tone)
       }, 1200),
     )

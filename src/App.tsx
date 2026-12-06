@@ -3,7 +3,8 @@ import { wakeAudio } from './audio/context'
 import { Narrator } from './audio/player'
 import { NarratorContext } from './audio/NarratorContext'
 import { setSfxEnabled } from './audio/sfx'
-import { clip, type TopicId } from './data/catalog'
+import { lines, type Moment, type TopicId } from './data/catalog'
+import { APP_ROOT, EDITION_ID } from './edition'
 import { loadProgress, recordRound, saveProgress, type SavedProgress } from './domain/progress'
 import { buildPractice, buildTest, starsFor } from './domain/round'
 import type { BootstrapContext } from './hub/bootstrap'
@@ -21,6 +22,12 @@ type Screen =
 
 const MUTE_KEY = 'social-grade1:muted'
 
+/** One of this edition's lines for a moment, a different one from time to time. */
+function sayOne(moment: Moment): string {
+  const all = lines(moment, EDITION_ID)
+  return all[Math.floor(Math.random() * all.length)]!.clip
+}
+
 function readMuted(): boolean {
   try {
     return window.localStorage.getItem(MUTE_KEY) === '1'
@@ -35,7 +42,7 @@ function screenKey(screen: Screen): string {
 }
 
 export default function App({ context, bridge }: { context: BootstrapContext; bridge: HubBridge }) {
-  const narrator = useMemo(() => new Narrator(import.meta.env.BASE_URL), [])
+  const narrator = useMemo(() => new Narrator(APP_ROOT ?? import.meta.env.BASE_URL), [])
   const [screen, setScreen] = useState<Screen>({ name: 'splash' })
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress())
   const [muted, setMuted] = useState(readMuted)
@@ -66,8 +73,8 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
   const start = useCallback(() => {
     wakeAudio()
     setScreen({ name: 'home' })
-    void narrator.play([{ clip: clip.ui('welcome') }])
-    narrator.preload([clip.ui('test-intro')])
+    void narrator.play([{ clip: sayOne('welcome') }])
+    narrator.preload(lines('test-intro', EDITION_ID).map((line) => line.clip))
   }, [narrator])
 
   const startPractice = useCallback(
@@ -83,7 +90,10 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
 
   const startTest = useCallback(() => {
     roundId.current += 1
-    setScreen({ name: 'quiz', round: { id: roundId.current, kind: 'test', tone: 'test', questions: buildTest(context.preferredKeys, progress.recent) } })
+    setScreen({
+      name: 'quiz',
+      round: { id: roundId.current, kind: 'test', tone: 'test', questions: buildTest(context.preferredKeys, progress.recent), intro: sayOne('test-intro') },
+    })
   }, [context.preferredKeys, progress.recent])
 
   const finishRound = useCallback(
@@ -127,7 +137,7 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
         {screen.name === 'quiz' ? (
           <QuizScreen
             round={screen.round}
-            intro={screen.round.kind === 'test' ? clip.ui('test-intro') : undefined}
+            intro={screen.round.intro}
             onExit={goHome}
             onFinish={(attempts) => finishRound(screen.round, attempts)}
           />

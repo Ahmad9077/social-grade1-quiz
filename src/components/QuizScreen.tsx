@@ -4,12 +4,17 @@ import { celebrate } from '../art/confetti'
 import { useNarrator } from '../audio/NarratorContext'
 import type { Cue } from '../audio/player'
 import { sfx } from '../audio/sfx'
-import { CHEERS, RETRIES, clip, roundClips, type Cheer, type Option, type Pair, type Question } from '../data/catalog'
+import { clip, lines, roundClips, type Cheer, type Option, type Pair, type Question } from '../data/catalog'
+import { EDITION_ID } from '../edition'
 import { TONES, toneStyle, type ToneId } from '../data/tones'
 import { arabicNumber } from '../domain/format'
 import { arrangeOptions, shuffle } from '../domain/round'
 import type { Attempt } from '../hub/bridge'
 import { ArrowIcon, BigButton, CloseButton, SpeakerButton, StarIcon, order } from './ui'
+
+// This edition's cheers and kind words.
+const CHEERS = lines('cheer', EDITION_ID)
+const RETRIES = lines('retry', EDITION_ID)
 
 /** Cheers rest for this many answers before they can come back. */
 const CHEER_REST = 5
@@ -38,6 +43,8 @@ export interface Round {
   kind: 'practice' | 'test'
   tone: ToneId
   questions: Question[]
+  /** The line said before question one of a mock test. */
+  intro?: string
 }
 
 interface QuizScreenProps {
@@ -83,7 +90,7 @@ export function QuizScreen({ round, intro, onExit, onFinish }: QuizScreenProps) 
 
   // Load every clip of the round up front, so no question waits for its audio.
   useEffect(() => {
-    narrator.preload(roundClips(round.questions))
+    narrator.preload(roundClips(round.questions, EDITION_ID))
   }, [narrator, round.questions])
 
   useEffect(() => {

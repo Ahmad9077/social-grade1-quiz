@@ -21,5 +21,13 @@
     "answerReview": true,
     "challenge": false
   },
-  "version": "2.0.0"
+  "version": "2.0.0",
+  "editions": [
+    {
+      "quizId": "social-grade1-saud",
+      "title": "الاجتماعيات - سعود",
+      "path": "saud/",
+      "description": "نسخة سعود من اختبار الاجتماعيات للصف الأول: الدروس نفسها، بنتائج مستقلة وتعليق موجه لولد."
+    }
+  ]
 }

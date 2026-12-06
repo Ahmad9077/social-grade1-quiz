@@ -21,8 +21,16 @@
 // Questions with a `draw` take new wrong answers (and sometimes a new right one) every round,
 // so attempts keep changing. Wording never speaks to a girl or a boy. Question keys are
 // permanent Hub identifiers. This file is self-contained so Node scripts can import it directly.
+//
+// Editions: the site is published as more than one Hub quiz. The main edition is the family's
+// own Grade 1 quiz. `saud` is for the Hub group of سعود: his school's card (second
+// test, Wednesday 9 December 2026) lists the same lessons, so it has the same questions under a
+// quiz id of its own (its own results, stars and assignments), and Maryam's lines there speak to
+// a boy, with his name now and then. Its page is saud/index.html.
 
 export const QUIZ_ID = 'social-grade1'
+
+export type EditionId = 'main' | 'saud'
 
 export type TopicId = 'money' | 'towers' | 'mosque' | 'palace' | 'center'
 export type QuestionKind = 'pick' | 'match'
@@ -614,6 +622,71 @@ export const RETRIES = (Object.keys(UI_CLIPS) as UiClip[])
   .filter((id) => id.startsWith('retry-'))
   .map((id) => ({ text: UI_CLIPS[id].replace('الجواب الصح…', '').replace('…', '').trim(), clip: clip.ui(id) }))
 
+// ── Editions ──────────────────────────────────────────────────────────────
+/** One published copy of the site: a Hub quiz of its own, on its own page. */
+export interface Edition {
+  id: EditionId
+  quizId: string
+  /** The Hub's name for it. */
+  title: string
+  /** Its page under the site's address. */
+  path: string
+}
+
+export const EDITIONS: Record<EditionId, Edition> = {
+  main: { id: 'main', quizId: QUIZ_ID, title: 'الاجتماعيات - الأول الابتدائي', path: '' },
+  saud: { id: 'saud', quizId: 'social-grade1-saud', title: 'الاجتماعيات - سعود', path: 'saud/' },
+}
+
+/** The moments Maryam speaks at. */
+export type Moment = 'welcome' | 'test-intro' | 'done-great' | 'done-good' | 'cheer' | 'retry'
+
+/**
+ * What Maryam says in سعود's edition: recorded for it, to a boy, with his name now and then.
+ * Written for this quiz (not the lines of his other quizzes), several for every moment, and
+ * with no «…»: it is read as a sigh. A kind word after a wrong choice shows its first part.
+ */
+export const SAUD_LINES: Record<Moment, readonly string[]> = {
+  welcome: ['هلا سعود! معالم الكويت تنطرك، اختار درس.', 'حياك يا بطل! اليوم نتعرف على وطنا الكويت، أي درس تبي؟'],
+  'test-intro': ['هذا اختبارك التجريبي يا سعود، أسئلة من كل الدروس، يلا نبدأ!', 'مستعد يا بطل؟ أسئلة عن العملة وعن معالم الكويت، يلا!'],
+  'done-great': ['ما شاء الله عليك يا سعود، نتيجة كاملة!', 'نتيجة ترفع الراس يا بطل!'],
+  'done-good': ['زين يا سعود، جولة ثانية وتصير أقوى.', 'حلو يا بطل! نعيد الدرس وتعرف أكثر عن الكويت؟'],
+  cheer: [
+    'صح عليك يا سعود!',
+    'عاش البطل!',
+    'جاوبت صح يا بطل!',
+    'تعرف وطنك زين!',
+    'ولد الكويت الشاطر!',
+    'زين سويت يا سعود!',
+    'ذكي وما يفوتك شي!',
+    'جواب صح مية بالمية!',
+    'الله عليك!',
+    'هذا البطل اللي نعرفه!',
+    'صح، وبدون غلطة!',
+    'نجمة لك يا بطل!',
+  ],
+  retry: [
+    'ولا يهمك يا بطل، نطالع الجواب الصح.',
+    'قريب يا سعود، هذا هو الجواب الصح.',
+    'ما عليه، الحين تعرفها.',
+    'حاولت زين، نشوف الجواب سوا.',
+    'عادي يا بطل، كل غلطة تعلمك شي يديد.',
+    'سؤال يبي له تركيز، نتعلمه الحين.',
+  ],
+}
+
+const saudClip = (moment: Moment, n: number) => `ar/ui/saud/${moment}-${n + 1}`
+
+/** Maryam's lines for a moment, as one edition says them: what the screen shows, and the clip. */
+export function lines(moment: Moment, edition: EditionId = 'main'): Cheer[] {
+  if (edition === 'saud') {
+    return SAUD_LINES[moment].map((said, n) => ({ text: moment === 'retry' ? said.split('،')[0]! : said, clip: saudClip(moment, n) }))
+  }
+  if (moment === 'cheer') return CHEERS
+  if (moment === 'retry') return RETRIES
+  return [{ text: UI_CLIPS[moment], clip: clip.ui(moment) }]
+}
+
 export interface AudioCue {
   id: string
   text: string
@@ -625,12 +698,23 @@ export function bare(text: string): string {
   return text.replace(/[ً-ْٰ]/g, '')
 }
 
-export function audioCues(): AudioCue[] {
+/** The shared phrases: the math quiz's recordings, never recorded again here. */
+export function sharedCues(): AudioCue[] {
   return (Object.keys(UI_CLIPS) as UiClip[]).map((id) => ({ id: clip.ui(id), text: bare(UI_CLIPS[id]), voice: 'ar' }))
 }
 
+/** The lines recorded for سعود's edition. */
+export function saudCues(): AudioCue[] {
+  return (Object.keys(SAUD_LINES) as Moment[]).flatMap((moment) => SAUD_LINES[moment].map((text, n) => ({ id: saudClip(moment, n), text: bare(text), voice: 'ar' as const })))
+}
+
+export function audioCues(): AudioCue[] {
+  return [...sharedCues(), ...saudCues()]
+}
+
 /** Every clip a round needs, so it can be loaded before the first question. */
-export function roundClips(questions: Question[]): string[] {
+export function roundClips(questions: Question[], edition: EditionId = 'main'): string[] {
+  const moments: Moment[] = ['cheer', 'retry', 'done-great', 'done-good']
   return [
     ...questions.flatMap((question) => [
       ...question.ask,
@@ -640,10 +724,7 @@ export function roundClips(questions: Question[]): string[] {
     ]),
     clip.ui('match-wrong'),
     clip.ui('review'),
-    ...CHEERS.map((cheer) => cheer.clip),
-    ...RETRIES.map((retry) => retry.clip),
-    clip.ui('done-great'),
-    clip.ui('done-good'),
+    ...moments.flatMap((moment) => lines(moment, edition).map((line) => line.clip)),
   ]
 }
 

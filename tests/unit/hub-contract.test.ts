@@ -59,6 +59,14 @@ describe('hub contract', () => {
     for (const question of QUESTIONS) expect(sql).toContain(`('social-grade1', '${question.key}'`)
   })
 
+  it('ships سعود’s edition as a quiz of its own, built into its own page', () => {
+    const sql = fs.readFileSync('integration/seed-social-grade1-saud.sql', 'utf8')
+    for (const question of QUESTIONS) expect(sql).toContain(`('social-grade1-saud', '${question.key}'`)
+    expect(sql).toContain('  191\n)')
+    expect(sql).not.toMatch(/insert into public\.quiz_assignments/i)
+    expect(fs.readFileSync('vite.config.ts', 'utf8')).toContain("saud: fileURLToPath(new URL('saud/index.html', import.meta.url))")
+  })
+
   it('keeps the manifest id and production path in step with the code', () => {
     const manifest = JSON.parse(fs.readFileSync('public/quiz-manifest.json', 'utf8'))
     expect(manifest.quizId).toBe('social-grade1')

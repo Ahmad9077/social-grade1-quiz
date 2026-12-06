@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { APP_ROOT } from '../edition'
 import { A, COLOURS, DEEDS, ITEMS, SNAPS, type ColourId, type CountryId, type DeedId, type ItemId, type SnapId } from '../data/catalog'
 
 interface ArtProps {
@@ -47,7 +48,7 @@ export function Art({ art, className = '' }: ArtProps) {
       const snap = SNAPS[value as SnapId]
       return (
         <span className={classes(`art-snap ${snap.tall ? 'is-tall' : 'is-wide'}`)} aria-hidden="true">
-          <img src={`${import.meta.env.BASE_URL}photos/${value}.jpg`} alt="" draggable={false} />
+          <img src={`${APP_ROOT ?? import.meta.env.BASE_URL}photos/${value}.jpg`} alt="" draggable={false} />
         </span>
       )
     }

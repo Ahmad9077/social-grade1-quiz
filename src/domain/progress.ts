@@ -1,4 +1,5 @@
-import { QUIZ_ID, type TopicId } from '../data/catalog'
+import type { TopicId } from '../data/catalog'
+import { QUIZ_ID } from '../edition'
 
 const STORAGE_KEY = `${QUIZ_ID}:progress:v1`
 const RECENT_LIMIT = 40

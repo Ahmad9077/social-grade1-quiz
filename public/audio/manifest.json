@@ -12,7 +12,7 @@
     "similarity_boost": 0.8,
     "style": 0.2
   },
-  "note": "Copied from the math quiz (same text, same hash): this quiz records nothing new.",
+  "note": "ar/ui/*: copied from the math quiz (same text, same hash), never recorded here. ar/ui/saud/*: recorded for سعود's edition by scripts/generate-audio.py.",
   "clips": {
     "ar/ui/cheer-1": {
       "text": "كفو!",
@@ -127,6 +127,162 @@
       "hash": "761c595d8d556cdc",
       "durationMs": 1766,
       "bytes": 14671
+    },
+    "ar/ui/saud/cheer-1": {
+      "text": "صح عليك يا سعود!",
+      "hash": "ccaf5dff1c87fd23",
+      "durationMs": 1631,
+      "bytes": 13626
+    },
+    "ar/ui/saud/cheer-10": {
+      "text": "هذا البطل اللي نعرفه!",
+      "hash": "9fcbdb2572fcf8c9",
+      "durationMs": 1920,
+      "bytes": 15925
+    },
+    "ar/ui/saud/cheer-11": {
+      "text": "صح، وبدون غلطة!",
+      "hash": "539a911ead18ac45",
+      "durationMs": 2012,
+      "bytes": 16761
+    },
+    "ar/ui/saud/cheer-12": {
+      "text": "نجمة لك يا بطل!",
+      "hash": "1af59808a3321eec",
+      "durationMs": 1791,
+      "bytes": 14880
+    },
+    "ar/ui/saud/cheer-2": {
+      "text": "عاش البطل!",
+      "hash": "12ac91db3c9e878f",
+      "durationMs": 1440,
+      "bytes": 12163
+    },
+    "ar/ui/saud/cheer-3": {
+      "text": "جاوبت صح يا بطل!",
+      "hash": "4c5a675daae8dd1e",
+      "durationMs": 2398,
+      "bytes": 19687
+    },
+    "ar/ui/saud/cheer-4": {
+      "text": "تعرف وطنك زين!",
+      "hash": "4cd0ef7b9c7ff2aa",
+      "durationMs": 1704,
+      "bytes": 14253
+    },
+    "ar/ui/saud/cheer-5": {
+      "text": "ولد الكويت الشاطر!",
+      "hash": "611ace0a5981a078",
+      "durationMs": 2160,
+      "bytes": 17806
+    },
+    "ar/ui/saud/cheer-6": {
+      "text": "زين سويت يا سعود!",
+      "hash": "2e6f765c64cbad5b",
+      "durationMs": 2093,
+      "bytes": 17388
+    },
+    "ar/ui/saud/cheer-7": {
+      "text": "ذكي وما يفوتك شي!",
+      "hash": "a93e15be8ab19538",
+      "durationMs": 2040,
+      "bytes": 16970
+    },
+    "ar/ui/saud/cheer-8": {
+      "text": "جواب صح مية بالمية!",
+      "hash": "85664052a4a476f5",
+      "durationMs": 2395,
+      "bytes": 19687
+    },
+    "ar/ui/saud/cheer-9": {
+      "text": "الله عليك!",
+      "hash": "c8b813cc3fe9dcf8",
+      "durationMs": 1520,
+      "bytes": 12790
+    },
+    "ar/ui/saud/done-good-1": {
+      "text": "زين يا سعود، جولة ثانية وتصير أقوى.",
+      "hash": "b1094eb1f8ce4c49",
+      "durationMs": 3369,
+      "bytes": 27419
+    },
+    "ar/ui/saud/done-good-2": {
+      "text": "حلو يا بطل! نعيد الدرس وتعرف أكثر عن الكويت؟",
+      "hash": "a7e7d13d17be5481",
+      "durationMs": 4207,
+      "bytes": 34315
+    },
+    "ar/ui/saud/done-great-1": {
+      "text": "ما شاء الله عليك يا سعود، نتيجة كاملة!",
+      "hash": "538fb1721d514bb5",
+      "durationMs": 3140,
+      "bytes": 25747
+    },
+    "ar/ui/saud/done-great-2": {
+      "text": "نتيجة ترفع الراس يا بطل!",
+      "hash": "c49e5b8929e6d756",
+      "durationMs": 2753,
+      "bytes": 22612
+    },
+    "ar/ui/saud/retry-1": {
+      "text": "ولا يهمك يا بطل، نطالع الجواب الصح.",
+      "hash": "ea2fc08f98674825",
+      "durationMs": 3240,
+      "bytes": 26583
+    },
+    "ar/ui/saud/retry-2": {
+      "text": "قريب يا سعود، هذا هو الجواب الصح.",
+      "hash": "f46b6f1b3be1bcc7",
+      "durationMs": 3002,
+      "bytes": 24493
+    },
+    "ar/ui/saud/retry-3": {
+      "text": "ما عليه، الحين تعرفها.",
+      "hash": "754efd4c79def38e",
+      "durationMs": 2107,
+      "bytes": 17388
+    },
+    "ar/ui/saud/retry-4": {
+      "text": "حاولت زين، نشوف الجواب سوا.",
+      "hash": "c0070f428a6237d2",
+      "durationMs": 2627,
+      "bytes": 21567
+    },
+    "ar/ui/saud/retry-5": {
+      "text": "عادي يا بطل، كل غلطة تعلمك شي يديد.",
+      "hash": "1ef6beaea02541e4",
+      "durationMs": 3600,
+      "bytes": 29300
+    },
+    "ar/ui/saud/retry-6": {
+      "text": "سؤال يبي له تركيز، نتعلمه الحين.",
+      "hash": "23ffe8785dcbf1c7",
+      "durationMs": 3152,
+      "bytes": 25747
+    },
+    "ar/ui/saud/test-intro-1": {
+      "text": "هذا اختبارك التجريبي يا سعود، أسئلة من كل الدروس، يلا نبدأ!",
+      "hash": "dd88460b6fa740e3",
+      "durationMs": 5075,
+      "bytes": 41212
+    },
+    "ar/ui/saud/test-intro-2": {
+      "text": "مستعد يا بطل؟ أسئلة عن العملة وعن معالم الكويت، يلا!",
+      "hash": "31b427b7227d05af",
+      "durationMs": 4712,
+      "bytes": 38286
+    },
+    "ar/ui/saud/welcome-1": {
+      "text": "هلا سعود! معالم الكويت تنطرك، اختار درس.",
+      "hash": "78f55b2679a698c4",
+      "durationMs": 3873,
+      "bytes": 31598
+    },
+    "ar/ui/saud/welcome-2": {
+      "text": "حياك يا بطل! اليوم نتعرف على وطنا الكويت، أي درس تبي؟",
+      "hash": "cb16553edb8e9984",
+      "durationMs": 4913,
+      "bytes": 39958
     },
     "ar/ui/test-intro": {
       "text": "هذا اختبار تجريبي… فيه أسئلة من كل الدروس. يلا نبدأ!",
