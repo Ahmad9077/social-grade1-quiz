@@ -35,6 +35,8 @@ Wednesday 9 December 2026) lists the same lessons, so the questions and the mock
   twelve cheers, six kind words), recorded for this edition into `public/audio/ar/ui/saud/` by
   `python3 scripts/generate-audio.py`, which records nothing else. Check new takes with
   `python3 scripts/check-audio.py <ids>` and `python3 scripts/check-breaths.py public/audio ar/ui/saud`.
+  A word she reads another way gets its vowels in `SAUD_SAID` (the screen still shows the plain line): «ولد» is said
+  «وَلَدْ», the user's correction of 6 December 2026.
 - Every question is read aloud there with its written answers (the user's request, 6 December 2026): `narrated: true`
   on the edition makes `narrate()` give each question Layla's clips (Modern Standard Arabic, with vowels, a little
   slow): the question, the sentence or behaviour it asks about, then each written answer while its tile lights up.

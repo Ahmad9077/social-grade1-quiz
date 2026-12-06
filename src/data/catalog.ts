@@ -708,8 +708,18 @@ export function sharedCues(): AudioCue[] {
 }
 
 /** The lines recorded for سعود's edition. */
+/**
+ * Lines Maryam is given with a word's vowels, because she read the plain spelling another way:
+ * «ولد» must be heard as «وَلَدْ» (the user's correction, 6 December 2026). The screen shows the plain line.
+ */
+export const SAUD_SAID: Record<string, string> = {
+  'ولد الكويت الشاطر!': 'وَلَدْ الكويت الشاطر!',
+}
+
 export function saudCues(): AudioCue[] {
-  return (Object.keys(SAUD_LINES) as Moment[]).flatMap((moment) => SAUD_LINES[moment].map((text, n) => ({ id: saudClip(moment, n), text: bare(text), voice: 'ar' as const })))
+  return (Object.keys(SAUD_LINES) as Moment[]).flatMap((moment) =>
+    SAUD_LINES[moment].map((text, n) => ({ id: saudClip(moment, n), text: SAUD_SAID[text] ?? bare(text), voice: 'ar' as const })),
+  )
 }
 
 // ── Reading the questions aloud ───────────────────────────────────────────

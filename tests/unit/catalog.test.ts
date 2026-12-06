@@ -8,10 +8,12 @@ import {
   QUIZ_ID,
   RETRIES,
   SAUD_LINES,
+  SAUD_SAID,
   SNAPS,
   TOPICS,
   UI_CLIPS,
   audioCues,
+  bare,
   clip,
   dressQuestion,
   laylaCues,
@@ -232,9 +234,11 @@ describe('narration', () => {
     expect(Object.keys(manifest.voices)).toEqual(['ar', 'fs'])
     expect(manifest.voices.ar!.name).toBe('Maryam Essa - Kuwaiti Calm & Warm')
     expect(manifest.voices.fs!.name).toBe('Layla - Modern Arabic')
+    const pinned = new Set(Object.values(SAUD_SAID))
     for (const cue of [...sharedCues(), ...saudCues()]) {
       expect(cue.voice, cue.id).toBe('ar')
-      expect(cue.text, cue.id).not.toMatch(DIACRITICS)
+      // Only a word whose reading had to be pinned carries its vowels.
+      if (!pinned.has(cue.text)) expect(cue.text, cue.id).not.toMatch(DIACRITICS)
     }
     for (const cue of laylaCues()) expect(cue.voice, cue.id).toBe('fs')
   })
@@ -319,6 +323,17 @@ describe('سعود’s edition', () => {
     expect(roundClips(QUESTIONS, 'saud')).toEqual(expect.arrayContaining(['ar/ui/saud/cheer-12', 'ar/ui/saud/retry-6', 'ar/ui/saud/done-great-2', 'ar/ui/saud/done-good-1']))
     // None of the shared cheers or kind words, which belong to the main edition.
     expect(roundClips(QUESTIONS, 'saud').some((id) => /^ar\/ui\/(cheer|retry|done)-/.test(id))).toBe(false)
+  })
+
+  it('says «ولد» as «وَلَدْ»: the line is given to Maryam with that word’s vowels, and shown without them', () => {
+    expect(SAUD_SAID).toEqual({ 'ولد الكويت الشاطر!': 'وَلَدْ الكويت الشاطر!' })
+    for (const [line, said] of Object.entries(SAUD_SAID)) {
+      expect(own, line).toContain(line)
+      expect(bare(said), line).toBe(line)
+    }
+    const n = SAUD_LINES.cheer.indexOf('ولد الكويت الشاطر!')
+    expect(saudCues().find((cue) => cue.id === `ar/ui/saud/cheer-${n + 1}`)!.text).toBe('وَلَدْ الكويت الشاطر!')
+    expect(lines('cheer', 'saud')[n]!.text).toBe('ولد الكويت الشاطر!')
   })
 
   it('leaves the main edition’s lines as they were', () => {
